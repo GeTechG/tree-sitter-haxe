@@ -1499,6 +1499,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
           }
         ]
       },
@@ -8525,6 +8529,10 @@
         "required": true,
         "types": [
           {
+            "type": "reification",
+            "named": true
+          },
+          {
             "type": "type_name",
             "named": true
           }
@@ -8620,6 +8628,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]

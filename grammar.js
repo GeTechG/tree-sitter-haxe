@@ -657,7 +657,7 @@ export default grammar({
         seq(
           choice(
             seq("(", ")"),
-            field("args", $._arg_name),
+            field("args", choice($._arg_name, $.reification)),
             seq(field("args", $._function_args), optional($._type_annotation)),
           ),
           "->",
@@ -779,7 +779,7 @@ export default grammar({
     // `static var` local to a function. Only as a statement of a block or of
     // a conditional standing where an expression may: anywhere else `static`
     // would also be the modifier of a class field under `#if`. The precedence
-    // beats `modifier`, which the same conditional body also offers, and a
+    // beats the inline lone-modifier alternative in `_conditional_body`, and a
     // `,` or `;` after a declarator belongs to the statement.
     _local_static_vars: ($) =>
       prec.right(
@@ -956,7 +956,10 @@ export default grammar({
     // `case var x:` binds `x` as a capture. Precedence above a type annotation
     // so the trailing `:` is the case colon, not the start of `var x : T`.
     _capture_variable: ($) =>
-      prec(PREC.TYPE_ANNOTATION + 1, seq("var", field("name", $.identifier))),
+      prec(
+        PREC.TYPE_ANNOTATION + 1,
+        seq("var", field("name", choice($.identifier, $.reification))),
+      ),
     switch_case: ($) =>
       prec.dynamic(
         -1,
@@ -1107,9 +1110,19 @@ export default grammar({
 
     TypePath: ($) =>
       seq(
-        repeat(seq(field("pack", $.package_name), ".")),
-        field("name", $.type_name),
-        optional(field("sub", prec.left(PREC.PRIMARY, seq(".", $.identifier)))),
+        choice(
+          seq(
+            repeat1(seq(field("pack", $.package_name), ".")),
+            field("name", choice($.type_name, $.reification)),
+          ),
+          field("name", $.type_name),
+        ),
+        optional(
+          field(
+            "sub",
+            prec.left(PREC.PRIMARY, seq(".", choice($.identifier, $.reification))),
+          ),
+        ),
         optional(field("params", $._type_arguments)),
       ),
 
@@ -1319,14 +1332,15 @@ export default grammar({
       seq(
         "#if",
         $.compile_condition,
-        $.identifier,
+        choice($.identifier, $.reification),
         repeat(alias($._name_conditional_elseif, $.conditional_elseif)),
         optional(alias($._name_conditional_else, $.conditional_else)),
         $.conditional_end,
       ),
     _name_conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, $.identifier),
-    _name_conditional_else: ($) => seq("#else", $.identifier),
+      seq("#elseif", $.compile_condition, choice($.identifier, $.reification)),
+    _name_conditional_else: ($) =>
+      seq("#else", choice($.identifier, $.reification)),
     property_accessor: ($) =>
       seq(
         "(",

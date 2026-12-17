@@ -268,6 +268,10 @@ reified type path, constructor and $typeof
 untyped $typeof(o);
 macro new $tp();
 macro :$tp<Int>;
+var x:foo.$Bar = null;
+var y:foo.Bar.$Sub = null;
+var f = $x -> 1;
+class C { var #if a $x #else $y #end : Int; }
 
 ---
 
@@ -283,5 +287,38 @@ macro :$tp<Int>;
     (ComplexType
       (reification)
       params: (ComplexType
+        (TypePath
+          name: (type_name)))))
+  (EVars
+    name: (identifier)
+    type: (ComplexType
+      (TypePath
+        pack: (package_name)
+        name: (reification)))
+    value: (null))
+  (EVars
+    name: (identifier)
+    type: (ComplexType
+      (TypePath
+        pack: (package_name)
+        name: (type_name)
+        sub: (reification)))
+    value: (null))
+  (EVars
+    name: (identifier)
+    value: (EArrowFunction
+      args: (reification)
+      body: (Int)))
+  (ClassType
+    name: (type_name)
+    (ClassVar
+      name: (conditional
+        (compile_condition
+          (identifier))
+        (reification)
+        (conditional_else
+          (reification))
+        (conditional_end))
+      type: (ComplexType
         (TypePath
           name: (type_name))))))

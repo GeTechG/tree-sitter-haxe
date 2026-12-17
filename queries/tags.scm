@@ -1,16 +1,16 @@
 ; Type declarations -----------------------------------------------------------
 
 (ClassType
-  name: (type_name) @name) @definition.class
+  name: [(type_name) (reification)] @name) @definition.class
 
 (EnumType
-  name: (type_name) @name) @definition.enum
+  name: [(type_name) (reification)] @name) @definition.enum
 
 (AbstractType
-  name: (type_name) @name) @definition.class
+  name: [(type_name) (reification)] @name) @definition.class
 
 (DefType
-  name: (type_name) @name) @definition.type
+  name: [(type_name) (reification)] @name) @definition.type
 
 ; Methods and functions --------------------------------------------------------
 
