@@ -772,6 +772,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "reification"
+        },
+        {
+          "type": "SYMBOL",
           "name": "EField"
         },
         {
@@ -1243,17 +1247,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "TypePath"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "reification"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_reified_type_path"
         },
         {
           "type": "STRING",
@@ -1985,7 +1980,7 @@
                 "name": "right",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "TypePath"
+                  "name": "_reified_type_path"
                 }
               }
             ]
@@ -4100,7 +4095,7 @@
                     "name": "extends",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "TypePath"
+                      "name": "_reified_type_path"
                     }
                   }
                 ]
@@ -4117,7 +4112,7 @@
                     "name": "implements",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "TypePath"
+                      "name": "_reified_type_path"
                     }
                   }
                 ]
@@ -4149,11 +4144,8 @@
         "type": "CHOICE",
         "members": [
           {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
-            }
+            "type": "SYMBOL",
+            "name": "_reified_ident_token"
           },
           {
             "type": "SEQ",
@@ -4380,6 +4372,22 @@
         ]
       }
     },
+    "_reified_ident_token": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
+      }
+    },
+    "_reified_ident": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_reified_ident_token"
+      },
+      "named": true,
+      "value": "reification"
+    },
     "type_trace": {
       "type": "PREC",
       "value": 21,
@@ -4484,7 +4492,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "reification"
+                              "name": "_reified_ident"
                             }
                           ]
                         }
@@ -4543,7 +4551,7 @@
               "name": "name",
               "content": {
                 "type": "SYMBOL",
-                "name": "reification"
+                "name": "_reified_ident"
               }
             },
             {
@@ -4571,7 +4579,7 @@
                             },
                             {
                               "type": "SYMBOL",
-                              "name": "reification"
+                              "name": "_reified_ident"
                             }
                           ]
                         }
@@ -4610,7 +4618,7 @@
               "name": "name",
               "content": {
                 "type": "SYMBOL",
-                "name": "reification"
+                "name": "_reified_ident"
               }
             },
             {
@@ -4635,7 +4643,7 @@
                         },
                         {
                           "type": "SYMBOL",
-                          "name": "reification"
+                          "name": "_reified_ident"
                         }
                       ]
                     }
@@ -4660,6 +4668,44 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "_reified_type_path": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "TypePath"
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": 0,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_reified_ident"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "params",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_type_arguments"
+                    }
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -4879,6 +4925,10 @@
                 },
                 "named": true,
                 "value": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_reified_ident"
               }
             ]
           }
@@ -4946,7 +4996,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "reification"
+                "name": "_reified_ident"
               },
               {
                 "type": "CHOICE",
@@ -5064,7 +5114,7 @@
                       "name": "extends",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "TypePath"
+                        "name": "_reified_type_path"
                       }
                     },
                     {
@@ -5163,8 +5213,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_reified_ident"
+              }
+            ]
           }
         },
         {
@@ -5200,8 +5259,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_reified_ident"
+              }
+            ]
           }
         },
         {
@@ -5245,7 +5313,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "reification"
+                "name": "_reified_ident"
               }
             ]
           }
@@ -5785,7 +5853,7 @@
                     "name": "extends",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "TypePath"
+                      "name": "_reified_type_path"
                     }
                   }
                 ]
@@ -5802,7 +5870,7 @@
                     "name": "implements",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "TypePath"
+                      "name": "_reified_type_path"
                     }
                   }
                 ]
@@ -6665,8 +6733,17 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "reification"
+              }
+            ]
           }
         },
         {
@@ -7117,7 +7194,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "reification"
+                "name": "_reified_ident"
               }
             ]
           }
@@ -8773,7 +8850,7 @@
               "name": "extends",
               "content": {
                 "type": "SYMBOL",
-                "name": "TypePath"
+                "name": "_reified_type_path"
               }
             }
           ]
@@ -8790,7 +8867,7 @@
               "name": "implements",
               "content": {
                 "type": "SYMBOL",
-                "name": "TypePath"
+                "name": "_reified_type_path"
               }
             }
           ]
@@ -9357,6 +9434,10 @@
     [
       "_expr_meta",
       "FunctionArg"
+    ],
+    [
+      "_expr_meta",
+      "_expr_lhs"
     ],
     [
       "_EConst",

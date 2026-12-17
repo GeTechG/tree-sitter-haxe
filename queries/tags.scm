@@ -15,18 +15,18 @@
 ; Methods and functions --------------------------------------------------------
 
 (ClassMethod
-  name: (identifier) @name) @definition.method
+  name: [(identifier) (reification)] @name) @definition.method
 
 (EFunction
-  name: (identifier) @name) @definition.function
+  name: [(identifier) (reification)] @name) @definition.function
 
 ; Fields -----------------------------------------------------------------------
 
 (ClassVar
-  name: (identifier) @name) @definition.field
+  name: [(identifier) (reification)] @name) @definition.field
 
 (Field
-  name: (identifier) @name) @definition.field
+  name: [(identifier) (reification)] @name) @definition.field
 
 ; Enum constructors ------------------------------------------------------------
 

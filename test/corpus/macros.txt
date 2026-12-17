@@ -330,3 +330,132 @@ class C { var #if a $x #else $y #end : Int; }
       type: (ComplexType
         (TypePath
           name: (type_name))))))
+
+==========================================================
+reified type paths in new, extends, implements, is, struct
+==========================================================
+
+macro new $tp<Int>();
+macro class C extends $Base implements $Iface {}
+x is $T;
+typedef S = { > $Base, a:Int };
+
+---
+
+(module
+  (macro
+    (ENew
+      (reification)
+      params: (ComplexType
+        (TypePath
+          name: (type_name)))))
+  (macro
+    (ClassType
+      name: (type_name)
+      extends: (reification)
+      implements: (reification)))
+  (EBinop
+    left: (identifier)
+    right: (reification))
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TAnonymous
+        extends: (reification)
+        (Field
+          name: (identifier)
+          type: (ComplexType
+            (TypePath
+              name: (type_name))))))))
+
+==========================================================
+single-letter reified type names before opening brace
+==========================================================
+
+class $e { var x:Int; }
+enum $a { A; }
+abstract $v(Int) to $e {}
+class C extends pkg.$e {}
+
+---
+
+(module
+  (ClassType
+    name: (reification)
+    (ClassVar
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name)))))
+  (EnumType
+    name: (reification)
+    (EnumConstructor
+      name: (identifier)))
+  (AbstractType
+    name: (reification)
+    type: (ComplexType
+      (TypePath
+        name: (type_name)))
+    to: (ComplexType
+      (reification)))
+  (ClassType
+    name: (type_name)
+    extends: (TypePath
+      pack: (package_name)
+      name: (reification))))
+
+==========================================================
+reified postfix unop, struct fields, module property, fn arg
+==========================================================
+
+macro $i++;
+macro $x--;
+typedef S2 = { $f: Int, ?$g: String };
+var $prop(get, set):Int;
+typedef Fn = ($a:Int) -> Void;
+
+---
+
+(module
+  (macro
+    (EUnop
+      operand: (reification)))
+  (macro
+    (EUnop
+      operand: (reification)))
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TAnonymous
+        (Field
+          name: (reification)
+          type: (ComplexType
+            (TypePath
+              name: (type_name))))
+        (Field
+          (optional)
+          name: (reification)
+          type: (ComplexType
+            (TypePath
+              name: (type_name)))))))
+  (ClassVar
+    name: (reification)
+    (property_accessor
+      get: (property_access
+        (get))
+      set: (property_access
+        (set)))
+    type: (ComplexType
+      (TypePath
+        name: (type_name))))
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      arg: (FunctionTypeArg
+        name: (reification)
+        type: (ComplexType
+          (TypePath
+            name: (type_name))))
+      ret: (ComplexType
+        (TypePath
+          name: (type_name))))))

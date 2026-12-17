@@ -365,6 +365,7 @@ export default grammar({
     [$._EConst, $.FunctionArg, $.compile_condition],
     [$._EConst, $.FunctionArg],
     [$._expr_meta, $.FunctionArg],
+    [$._expr_meta, $._expr_lhs],
     [$._EConst, $._expr_lhs, $.compile_condition],
     [$._EConst, $._expr_lhs],
     [$._expr_lhs, $.compile_condition],
@@ -553,7 +554,7 @@ export default grammar({
         $.type_trace,
         $.wildcard_pattern,
       ),
-    _expr_lhs: ($) => choice($.identifier, $.EField, $.EArray),
+    _expr_lhs: ($) => choice($.identifier, $.reification, $.EField, $.EArray),
 
     _block_or_expr: ($) =>
       choice(
@@ -644,7 +645,7 @@ export default grammar({
       ),
     _new_call: ($) =>
       seq(
-        choice($.TypePath, $.reification),
+        $._reified_type_path,
         "(",
         commaSep($._Expr),
         ")",
@@ -723,7 +724,7 @@ export default grammar({
         { ops: ["&"], prec: PREC.BIT_AND, assoc: "left" },
         { ops: ["==", "!="], prec: PREC.EQUALITY, assoc: "non" },
         { ops: [">", ">=", "<", "<="], prec: PREC.COMPARE, assoc: "non" },
-        { ops: ["is"], prec: PREC.IS, rhs: $.TypePath, assoc: "non" },
+        { ops: ["is"], prec: PREC.IS, rhs: $._reified_type_path, assoc: "non" },
         { ops: ["in"], prec: PREC.IN, assoc: "non" },
         { ops: ["<<", ">>", ">>>"], prec: PREC.SHIFT, assoc: "left" },
         { ops: ["+", "-"], prec: PREC.ADD, assoc: "left" },
@@ -1072,8 +1073,8 @@ export default grammar({
         optional($._type_decl_signature),
         repeat(
           choice(
-            seq("extends", field("extends", $.TypePath)),
-            seq("implements", field("implements", $.TypePath)),
+            seq("extends", field("extends", $._reified_type_path)),
+            seq("implements", field("implements", $._reified_type_path)),
           ),
         ),
         "{",
@@ -1085,7 +1086,7 @@ export default grammar({
         PREC.UNARY,
         choice(
           // Single token so `$typeof` / `$typePath` out-munch `"$type"`.
-          token(/\$[a-zA-Z_][a-zA-Z0-9_]*/),
+          $._reified_ident_token,
           seq("$", token.immediate("{"), $._Expr, "}"),
           seq(token(/\$e\s*\{/), $._Expr, "}"),
           seq(token(/\$a\s*\{/), commaSep($._Expr), "}"),
@@ -1099,6 +1100,11 @@ export default grammar({
           seq(token(/\$v\s*\{/), $._Expr, "}"),
         ),
       ),
+    _reified_ident_token: (_) => token(/\$[a-zA-Z_][a-zA-Z0-9_]*/),
+    // Identifier-only reification for type and declaration-name positions where
+    // `{` may immediately follow (e.g. `class $e { ... }`), so `$e {` is not
+    // lexed as `$e{...}`.
+    _reified_ident: ($) => alias($._reified_ident_token, $.reification),
 
     type_trace: ($) =>
       prec(
@@ -1111,7 +1117,7 @@ export default grammar({
     TypePath: ($) => {
       const sub = field(
         "sub",
-        prec.left(PREC.PRIMARY, seq(".", choice($.identifier, $.reification))),
+        prec.left(PREC.PRIMARY, seq(".", choice($.identifier, $._reified_ident))),
       );
       const params = optional(field("params", $._type_arguments));
       return choice(
@@ -1123,13 +1129,20 @@ export default grammar({
         ),
         seq(
           repeat1(seq(field("pack", $.package_name), ".")),
-          field("name", $.reification),
+          field("name", $._reified_ident),
           optional(sub),
           params,
         ),
-        seq(field("name", $.reification), sub, params),
+        seq(field("name", $._reified_ident), sub, params),
       );
     },
+    _reified_type_path: ($) =>
+      choice(
+        $.TypePath,
+        prec.right(
+          seq($._reified_ident, optional(field("params", $._type_arguments))),
+        ),
+      ),
 
     ComplexType: ($) =>
       choice(
@@ -1176,6 +1189,7 @@ export default grammar({
             $.identifier,
             alias($.package_name, $.identifier),
             alias($.type_name, $.identifier),
+            $._reified_ident,
           ),
         ),
         ":",
@@ -1190,7 +1204,7 @@ export default grammar({
         seq("(", choice($.ComplexType, $.FunctionTypeArg), ")"),
         // In macros, `macro :Null<$t>` and `macro :$tp<Int>`.
         prec.right(
-          seq($.reification, optional(field("params", $._type_arguments))),
+          seq($._reified_ident, optional(field("params", $._type_arguments))),
         ),
         // The conditional may choose the type the parameters are applied to:
         // `Map<Int, #if hl hl.NativeArray #else Array #end<T>>`.
@@ -1209,7 +1223,7 @@ export default grammar({
         PREC.OBJECT_DECL,
         seq(
           "{",
-          optional(repeat1(seq(">", field("extends", $.TypePath), ","))),
+          optional(repeat1(seq(">", field("extends", $._reified_type_path), ","))),
           // commaSep accepts zero Fields (the empty `{}` structure) and the
           // comma short form `{a:T, b:U}`. The trailing semicolon that closes a
           // typedef/var declaration is consumed by the enclosing rule, not here,
@@ -1222,14 +1236,14 @@ export default grammar({
     _optional_field: ($) =>
       seq(
         $.optional,
-        field("name", $.identifier),
+        field("name", choice($.identifier, $._reified_ident)),
         ":",
         field("type", $.ComplexType),
       ),
     Field: ($) =>
       seq(
         optional($.optional),
-        field("name", $.identifier),
+        field("name", choice($.identifier, $._reified_ident)),
         ":",
         field("type", $.ComplexType),
       ),
@@ -1237,7 +1251,7 @@ export default grammar({
     TypeParameter: ($) =>
       seq(
         optional($._metadata),
-        field("name", choice($.type_name, $.reification)),
+        field("name", choice($.type_name, $._reified_ident)),
         optional(seq(":", field("constraint", $.ComplexType))),
         optional(seq("=", field("default", $.ComplexType))),
       ),
@@ -1321,8 +1335,8 @@ export default grammar({
         $._type_decl_signature,
         repeat(
           choice(
-            seq("extends", field("extends", $.TypePath)),
-            seq("implements", field("implements", $.TypePath)),
+            seq("extends", field("extends", $._reified_type_path)),
+            seq("implements", field("implements", $._reified_type_path)),
           ),
         ),
         "{",
@@ -1396,7 +1410,7 @@ export default grammar({
     _module_property: ($) =>
       seq(
         choice("var", "final"),
-        field("name", $.identifier),
+        field("name", choice($.identifier, $.reification)),
         $.property_accessor,
         optional($._type_annotation),
         choice(seq("=", $._Expr, optional($._semicolon)), $._semicolon),
@@ -1453,7 +1467,7 @@ export default grammar({
 
     _type_decl_signature: ($) =>
       seq(
-        field("name", choice($.type_name, $.reification)),
+        field("name", choice($.type_name, $._reified_ident)),
         optional($._type_params),
       ),
 
@@ -1729,8 +1743,8 @@ export default grammar({
           ),
         ),
         // `class C #if !strict implements Dynamic #end {`
-        seq("extends", field("extends", $.TypePath)),
-        seq("implements", field("implements", $.TypePath)),
+        seq("extends", field("extends", $._reified_type_path)),
+        seq("implements", field("implements", $._reified_type_path)),
         $.conditional_error,
         $._metadata,
         // Pieces of an enclosing list (array, arguments, object or structure
