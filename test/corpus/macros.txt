@@ -270,6 +270,7 @@ macro new $tp();
 macro :$tp<Int>;
 var x:foo.$Bar = null;
 var y:foo.Bar.$Sub = null;
+var z:$Foo.Bar = null;
 var f = $x -> 1;
 class C { var #if a $x #else $y #end : Int; }
 
@@ -303,6 +304,13 @@ class C { var #if a $x #else $y #end : Int; }
         pack: (package_name)
         name: (type_name)
         sub: (reification)))
+    value: (null))
+  (EVars
+    name: (identifier)
+    type: (ComplexType
+      (TypePath
+        name: (reification)
+        sub: (identifier)))
     value: (null))
   (EVars
     name: (identifier)

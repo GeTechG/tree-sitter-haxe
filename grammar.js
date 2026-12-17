@@ -1108,23 +1108,28 @@ export default grammar({
 
     // ------------------------------------------------------------------------
 
-    TypePath: ($) =>
-      seq(
-        choice(
-          seq(
-            repeat1(seq(field("pack", $.package_name), ".")),
-            field("name", choice($.type_name, $.reification)),
-          ),
+    TypePath: ($) => {
+      const sub = field(
+        "sub",
+        prec.left(PREC.PRIMARY, seq(".", choice($.identifier, $.reification))),
+      );
+      const params = optional(field("params", $._type_arguments));
+      return choice(
+        seq(
+          repeat(seq(field("pack", $.package_name), ".")),
           field("name", $.type_name),
+          optional(sub),
+          params,
         ),
-        optional(
-          field(
-            "sub",
-            prec.left(PREC.PRIMARY, seq(".", choice($.identifier, $.reification))),
-          ),
+        seq(
+          repeat1(seq(field("pack", $.package_name), ".")),
+          field("name", $.reification),
+          optional(sub),
+          params,
         ),
-        optional(field("params", $._type_arguments)),
-      ),
+        seq(field("name", $.reification), sub, params),
+      );
+    },
 
     ComplexType: ($) =>
       choice(
