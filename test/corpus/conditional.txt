@@ -1099,3 +1099,65 @@ var x = (s.replace("a", "b")
           (fragment))
         (conditional_end))
       right: (identifier))))
+
+========================================
+unparenthesized #if before binary op tail
+========================================
+
+if (a != null #if !js || (sources.get(source)?.pending ?? 0) > 0 #end) {}
+if (a != null #if !js || b > 0 #end) {}
+#if (!js || b > 0) c(); #end
+
+---
+
+(module
+  (EIf
+    cond: (EBinop
+      left: (identifier)
+      right: (null))
+    (conditional
+      (compile_condition
+        (compile_condition
+          (identifier)))
+      (conditional_binop
+        right: (EBinop
+          left: (EBinop
+            left: (EField
+              object: (ECall
+                callee: (EField
+                  object: (identifier)
+                  name: (identifier))
+                args: (identifier))
+              name: (identifier))
+            right: (Int))
+          right: (Int)))
+      (conditional_end))
+    if: (EBlock))
+  (EIf
+    cond: (EBinop
+      left: (identifier)
+      right: (null))
+    (conditional
+      (compile_condition
+        (compile_condition
+          (identifier)))
+      (conditional_binop
+        right: (EBinop
+          left: (identifier)
+          right: (Int)))
+      (conditional_end))
+    if: (EBlock))
+  (conditional
+    (compile_condition
+      (compile_condition
+        (compile_condition
+          (compile_condition
+            (identifier)))
+        (compile_condition
+          (compile_condition
+            (identifier))
+          (compile_condition
+            (Int)))))
+    (ECall
+      callee: (identifier))
+    (conditional_end)))

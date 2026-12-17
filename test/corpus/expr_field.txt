@@ -89,3 +89,34 @@ var f = a.function;
     value: (EField
       object: (identifier)
       name: (identifier))))
+
+==========================
+field reification
+==========================
+
+obj.$field;
+haxe.Resource.$M;
+obj?.$field;
+switch obj.$e { case 1: }
+
+---
+
+(module
+  (EField
+    object: (identifier)
+    name: (reification))
+  (EField
+    object: (EField
+      object: (identifier)
+      name: (identifier))
+    name: (reification))
+  (EField
+    object: (identifier)
+    name: (reification))
+  (ESwitch
+    subject: (EField
+      object: (identifier)
+      name: (reification))
+    cases: (cases
+      (switch_case
+        patterns: (Int)))))

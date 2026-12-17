@@ -463,7 +463,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "SYMBOL",
@@ -482,7 +482,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "compile_condition"
+                  "name": "_compile_condition_head"
                 },
                 {
                   "type": "SYMBOL",
@@ -1031,18 +1031,6 @@
             }
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "$"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
             "type": "FIELD",
             "name": "name",
             "content": {
@@ -1051,6 +1039,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_reified_ident"
                 },
                 {
                   "type": "ALIAS",
@@ -3718,7 +3710,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "compile_condition"
+                "name": "_compile_condition_head"
               },
               {
                 "type": "REPEAT1",
@@ -3793,7 +3785,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "compile_condition"
+                "name": "_compile_condition_head"
               },
               {
                 "type": "REPEAT",
@@ -3863,7 +3855,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "compile_condition"
+            "name": "_compile_condition_head"
           },
           {
             "type": "REPEAT1",
@@ -6136,7 +6128,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "CHOICE",
@@ -6195,7 +6187,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "CHOICE",
@@ -7947,7 +7939,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "compile_condition"
+            "name": "_compile_condition_head"
           },
           {
             "type": "REPEAT",
@@ -7994,7 +7986,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "compile_condition"
+            "name": "_compile_condition_head"
           },
           {
             "type": "REPEAT",
@@ -8066,7 +8058,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "REPEAT",
@@ -8093,7 +8085,7 @@
         }
       ]
     },
-    "compile_condition": {
+    "_compile_condition_atom": {
       "type": "CHOICE",
       "members": [
         {
@@ -8207,30 +8199,26 @@
           "value": "identifier"
         },
         {
-          "type": "PREC_DYNAMIC",
-          "value": -1,
+          "type": "ALIAS",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "true"
-                },
-                {
-                  "type": "STRING",
-                  "value": "false"
-                },
-                {
-                  "type": "STRING",
-                  "value": "null"
-                }
-              ]
-            },
-            "named": true,
-            "value": "identifier"
-          }
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "true"
+              },
+              {
+                "type": "STRING",
+                "value": "false"
+              },
+              {
+                "type": "STRING",
+                "value": "null"
+              }
+            ]
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -8245,21 +8233,8 @@
           "name": "String"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "("
-            },
-            {
-              "type": "SYMBOL",
-              "name": "compile_condition"
-            },
-            {
-              "type": "STRING",
-              "value": ")"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_compile_condition_paren"
         },
         {
           "type": "PREC",
@@ -8325,8 +8300,13 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "compile_condition"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_compile_condition_atom"
+                },
+                "named": true,
+                "value": "compile_condition"
               },
               {
                 "type": "IMMEDIATE_TOKEN",
@@ -8552,11 +8532,143 @@
                 "value": "!"
               },
               {
-                "type": "SYMBOL",
-                "name": "compile_condition"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_compile_condition_atom"
+                },
+                "named": true,
+                "value": "compile_condition"
               }
             ]
           }
+        }
+      ]
+    },
+    "_compile_condition_paren": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "compile_condition"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "_compile_condition_head": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_compile_condition_top"
+      },
+      "named": true,
+      "value": "compile_condition"
+    },
+    "_compile_condition_top": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_compile_condition_atom"
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 3,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_compile_condition_atom"
+                },
+                "named": true,
+                "value": "compile_condition"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ">"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ">="
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "<"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "<="
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "=="
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "!="
+                  }
+                ]
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_compile_condition_atom"
+                },
+                "named": true,
+                "value": "compile_condition"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_compile_condition_paren"
+              },
+              "named": true,
+              "value": "compile_condition"
+            },
+            {
+              "type": "STRING",
+              "value": "&&"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_compile_condition_paren"
+              },
+              "named": true,
+              "value": "compile_condition"
+            }
+          ]
+        }
+      ]
+    },
+    "compile_condition": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_compile_condition_atom"
         },
         {
           "type": "PREC_LEFT",
@@ -9110,7 +9222,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "SYMBOL",
@@ -9160,7 +9272,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "SYMBOL",
@@ -9190,7 +9302,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_condition"
+          "name": "_compile_condition_head"
         },
         {
           "type": "REPEAT",
@@ -9423,9 +9535,8 @@
       "TypePath"
     ],
     [
-      "_EConst",
-      "FunctionArg",
-      "compile_condition"
+      "_compile_condition_atom",
+      "_compile_condition_top"
     ],
     [
       "_EConst",
@@ -9441,32 +9552,7 @@
     ],
     [
       "_EConst",
-      "_expr_lhs",
-      "compile_condition"
-    ],
-    [
-      "_EConst",
       "_expr_lhs"
-    ],
-    [
-      "_expr_lhs",
-      "compile_condition"
-    ],
-    [
-      "_EConst",
-      "compile_condition"
-    ],
-    [
-      "true",
-      "compile_condition"
-    ],
-    [
-      "false",
-      "compile_condition"
-    ],
-    [
-      "null",
-      "compile_condition"
     ],
     [
       "_Expr",

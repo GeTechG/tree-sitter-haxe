@@ -182,7 +182,7 @@ function conditional($, body, elseif, else_) {
     PREC.CONDITIONAL,
     seq(
       "#if",
-      $.compile_condition,
+      $._compile_condition_head,
       repeat(body),
       repeat(elseif),
       optional(else_),
@@ -362,17 +362,11 @@ export default grammar({
     [$.ECall],
     [$.EFunction],
     [$.TypePath],
-    [$._EConst, $.FunctionArg, $.compile_condition],
+    [$._compile_condition_atom, $._compile_condition_top],
     [$._EConst, $.FunctionArg],
     [$._expr_meta, $.FunctionArg],
     [$._expr_meta, $._expr_lhs],
-    [$._EConst, $._expr_lhs, $.compile_condition],
     [$._EConst, $._expr_lhs],
-    [$._expr_lhs, $.compile_condition],
-    [$._EConst, $.compile_condition],
-    [$.true, $.compile_condition],
-    [$.false, $.compile_condition],
-    [$.null, $.compile_condition],
     [$._Expr, $._expr_lhs],
     // `(Int)` is a parenthesised type or the argument list of a Haxe 4
     // function type; only a following `->` tells them apart.
@@ -493,11 +487,11 @@ export default grammar({
     _head_conditional: ($) =>
       seq(
         "#if",
-        $.compile_condition,
+        $._compile_condition_head,
         $._expr_head,
         repeat(
           alias(
-            seq("#elseif", $.compile_condition, $._expr_head),
+            seq("#elseif", $._compile_condition_head, $._expr_head),
             $.conditional_elseif,
           ),
         ),
@@ -602,13 +596,13 @@ export default grammar({
         seq(
           field("object", $._Expr),
           field("op", choice(".", "?.")),
-          optional("$"),
           // As in Haxe, these keywords are field names after a dot,
           // `haxe.macro.Context`.
           field(
             "name",
             choice(
               $.identifier,
+              $._reified_ident,
               alias(choice("macro", "extern", "function", "new"), $.identifier),
             ),
           ),
@@ -1013,7 +1007,7 @@ export default grammar({
         ),
         $.conditional_end,
       ];
-      const head = ["#if", $.compile_condition];
+      const head = ["#if", $._compile_condition_head];
       return choice(
         prec.dynamic(1, seq(...head, repeat1($._catch), ...rest)),
         prec.dynamic(-1, seq(...head, ...rest)),
@@ -1024,7 +1018,7 @@ export default grammar({
     _catch_conditional_elseif: ($) =>
       prec.dynamic(
         2,
-        seq("#elseif", $.compile_condition, repeat1(prec(1, $._catch))),
+        seq("#elseif", $._compile_condition_head, repeat1(prec(1, $._catch))),
       ),
     _catch_conditional_else: ($) =>
       prec.dynamic(2, seq("#else", repeat1(prec(1, $._catch)))),
@@ -1350,14 +1344,18 @@ export default grammar({
     _name_conditional: ($) =>
       seq(
         "#if",
-        $.compile_condition,
+        $._compile_condition_head,
         choice($.identifier, $.reification),
         repeat(alias($._name_conditional_elseif, $.conditional_elseif)),
         optional(alias($._name_conditional_else, $.conditional_else)),
         $.conditional_end,
       ),
     _name_conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, choice($.identifier, $.reification)),
+      seq(
+        "#elseif",
+        $._compile_condition_head,
+        choice($.identifier, $.reification),
+      ),
     _name_conditional_else: ($) =>
       seq("#else", choice($.identifier, $.reification)),
     property_accessor: ($) =>
@@ -1635,10 +1633,16 @@ export default grammar({
     _expr_conditional_body: ($) =>
       choice(alias($._local_static_vars, $.EVars), $._conditional_body),
     _expr_conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, repeat($._expr_conditional_body)),
+      seq(
+        "#elseif",
+        $._compile_condition_head,
+        repeat($._expr_conditional_body),
+      ),
     _expr_conditional_else: ($) =>
       seq("#else", repeat($._expr_conditional_body)),
-    compile_condition: ($) =>
+    // Primary/unary compile-time condition allowed without outer parentheses
+    // after `#if`/`#elseif` (matching Haxe's `parse_macro_cond`).
+    _compile_condition_atom: ($) =>
       choice(
         $.identifier,
         // A keyword is a flag name here (parse_macro_cond): `#if static`,
@@ -1651,12 +1655,11 @@ export default grammar({
           ),
           $.identifier,
         ),
-        // Below the expression reading: `a == b #if x && false #end`.
-        prec.dynamic(-1, alias(choice("true", "false", "null"), $.identifier)),
+        alias(choice("true", "false", "null"), $.identifier),
         $.Int,
         $.Float,
         $.String,
-        seq("(", $.compile_condition, ")"),
+        $._compile_condition_paren,
         // `version("1.12.0")`. The `(` must follow the name directly, or
         // `#if js (a) #end` would read as a call.
         prec(
@@ -1671,12 +1674,44 @@ export default grammar({
         prec.left(
           7,
           seq(
-            $.compile_condition,
+            alias($._compile_condition_atom, $.compile_condition),
             token.immediate("."),
             choice($.identifier, alias(choice(...RESERVED_KEYWORDS), $.identifier)),
           ),
         ),
-        prec.right(6, seq("!", $.compile_condition)),
+        prec.right(
+          6,
+          seq("!", alias($._compile_condition_atom, $.compile_condition)),
+        ),
+      ),
+    _compile_condition_paren: ($) => seq("(", $.compile_condition, ")"),
+    // Top-level `#if`/`#elseif` condition: primary/unary condition (so
+    // unparenthesised `#if !js || expr #end` parses `!js` as the condition
+    // and `|| expr` as `conditional_binop`), plus comparisons and parenthesised
+    // `&&` pairs kept for upstream corpus/example compatibility.
+    _compile_condition_head: ($) =>
+      alias($._compile_condition_top, $.compile_condition),
+    _compile_condition_top: ($) =>
+      choice(
+        $._compile_condition_atom,
+        prec.left(
+          3,
+          seq(
+            alias($._compile_condition_atom, $.compile_condition),
+            choice(">", ">=", "<", "<=", "==", "!="),
+            alias($._compile_condition_atom, $.compile_condition),
+          ),
+        ),
+        seq(
+          alias($._compile_condition_paren, $.compile_condition),
+          "&&",
+          alias($._compile_condition_paren, $.compile_condition),
+        ),
+      ),
+    // Full compile-time condition expression inside parentheses: `#if (a || b)`.
+    compile_condition: ($) =>
+      choice(
+        $._compile_condition_atom,
         prec.left(
           5,
           seq($.compile_condition, choice("*", "/", "%"), $.compile_condition),
@@ -1785,17 +1820,21 @@ export default grammar({
     _type_conditional: ($) =>
       seq(
         "#if",
-        $.compile_condition,
+        $._compile_condition_head,
         $.ComplexType,
         repeat(alias($._type_conditional_elseif, $.conditional_elseif)),
         optional(alias($._type_conditional_else, $.conditional_else)),
         $.conditional_end,
       ),
     _type_conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, $.ComplexType),
+      seq("#elseif", $._compile_condition_head, $.ComplexType),
     _type_conditional_else: ($) => seq("#else", $.ComplexType),
     conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, repeat($._conditional_body)),
+      seq(
+        "#elseif",
+        $._compile_condition_head,
+        repeat($._conditional_body),
+      ),
     conditional_else: ($) => seq("#else", repeat($._conditional_body)),
     conditional_error: ($) => seq("#error", $.String),
     conditional_end: (_) => "#end",

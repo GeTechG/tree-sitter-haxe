@@ -36,7 +36,7 @@ class $Generated<$T> {
         (EReturn
           (EField
             (reification)
-            (identifier)))))))
+            (reification)))))))
 
 ====================
 abstract without underlying type

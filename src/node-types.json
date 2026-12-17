@@ -3518,6 +3518,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
           }
         ]
       },
