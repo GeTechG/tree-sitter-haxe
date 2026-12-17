@@ -1106,6 +1106,7 @@ unparenthesized #if before binary op tail
 
 if (a != null #if !js || (sources.get(source)?.pending ?? 0) > 0 #end) {}
 if (a != null #if !js || b > 0 #end) {}
+if (a != null #if (x) && (b == null) #end) {}
 #if (!js || b > 0) c(); #end
 
 ---
@@ -1145,6 +1146,20 @@ if (a != null #if !js || b > 0 #end) {}
         right: (EBinop
           left: (identifier)
           right: (Int)))
+      (conditional_end))
+    if: (EBlock))
+  (EIf
+    cond: (EBinop
+      left: (identifier)
+      right: (null))
+    (conditional
+      (compile_condition
+        (compile_condition
+          (identifier)))
+      (conditional_binop
+        right: (EBinop
+          left: (identifier)
+          right: (null)))
       (conditional_end))
     if: (EBlock))
   (conditional
