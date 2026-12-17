@@ -6,8 +6,9 @@
 #include <string.h>
 
 enum TokenType {
-  INLINE_XML,
-  FLOAT_TRAILING_DOT,
+  TRAILING_DOT_FLOAT,
+  MARKUP,
+  ERROR_SENTINEL,
   IF,
   CUT_IF,
   CUT_CONDITION,
@@ -120,7 +121,7 @@ static bool scan_float_trailing_dot(TSLexer *lexer) {
     return false;
   }
   lexer->mark_end(lexer);
-  lexer->result_symbol = FLOAT_TRAILING_DOT;
+  lexer->result_symbol = TRAILING_DOT_FLOAT;
   return true;
 }
 
@@ -253,7 +254,8 @@ static bool skip_markup(TSLexer *lexer) {
     }
 
     // Lone `>`, quotes, braces, and any other character are plain content
-    // (Haxe performs no quote/brace balancing inside markup).
+    // (Haxe performs no quote/brace balancing inside markup, and an opening
+    // tag's attributes may contain `>` such as `onClick={e -> e.f()}`).
     lexer->advance(lexer, false);
   }
 
@@ -657,7 +659,7 @@ bool tree_sitter_haxe_external_scanner_scan(
 ) {
   Scanner *scanner = (Scanner *)payload;
   // Inside a string `#if` is text. In error recovery every symbol is valid.
-  if (valid_symbols[STRING_CONTENT] && !valid_symbols[CUT_CONDITION]) {
+  if (valid_symbols[STRING_CONTENT] && !valid_symbols[ERROR_SENTINEL]) {
     return false;
   }
 
@@ -675,7 +677,7 @@ bool tree_sitter_haxe_external_scanner_scan(
 
   if (lexer->lookahead == '#') return scan_directive(scanner, lexer);
 
-  if (valid_symbols[FLOAT_TRAILING_DOT]) {
+  if (valid_symbols[TRAILING_DOT_FLOAT]) {
     if (lexer->lookahead >= '0' && lexer->lookahead <= '9') {
       // A digit can only begin the trailing-dot float here, never inline XML;
       // decline (resetting the lexer) when it is an ordinary number.
@@ -683,12 +685,12 @@ bool tree_sitter_haxe_external_scanner_scan(
     }
   }
 
-  if (!valid_symbols[INLINE_XML]) return false;
+  if (!valid_symbols[MARKUP] || valid_symbols[ERROR_SENTINEL]) return false;
   if (lexer->lookahead != '<') return false;
   lexer->advance(lexer, false);
 
   if (!skip_markup(lexer)) return false;
   lexer->mark_end(lexer);
-  lexer->result_symbol = INLINE_XML;
+  lexer->result_symbol = MARKUP;
   return true;
 }

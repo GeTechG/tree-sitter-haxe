@@ -352,6 +352,27 @@ class C { function f() { switch v { case var c: c; } } }
           subject: (identifier)
           cases: (cases
             (switch_case
-              patterns: (capture_variable
+              patterns: (EVars
                 name: (identifier))
               body: (identifier))))))))
+
+================================
+switch guard without parentheses
+================================
+
+switch x { case var y if y > 1: a(); }
+
+---
+
+(module
+  (ESwitch
+    subject: (identifier)
+    cases: (cases
+      (switch_case
+        patterns: (EVars
+          name: (identifier))
+        guard: (EBinop
+          left: (identifier)
+          right: (Int))
+        body: (ECall
+          callee: (identifier))))))

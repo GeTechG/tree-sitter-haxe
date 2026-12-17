@@ -281,10 +281,11 @@ var @:nullSafety(Off) n:Null<String> = null, @:a m = 1;
   (EVars
     (identifier)
     (ComplexType
-      (identifier)
-      (ComplexType
-        (TypePath
-          (type_name)))
+      (FunctionTypeArg
+        (identifier)
+        (ComplexType
+          (TypePath
+            (type_name))))
       (ComplexType
         (TypePath
           (type_name)

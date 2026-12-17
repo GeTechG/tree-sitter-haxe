@@ -19,7 +19,10 @@ const PREC = {
   ADD: 14,
   MULTIPLY: 15,
   RANGE: 16,
-  UNARY: 21,
+  // Prefix operators bind looser than field access, indexing and calls, so
+  // `-a.b` is `-(a.b)` and `!a.b()` is `!(a.b())`, but tighter than any
+  // binary operator, so `-a * b` is still `(-a) * b`.
+  UNARY: 17,
   POSTFIX: 18,
   PRIMARY: 19,
   CALL: 20,
@@ -53,12 +56,10 @@ const commaSep1 = (rule) => sep1(",", rule);
 const commaSep = (rule) => sep(",", rule);
 /** @param {Rule} rule @returns {Rule} */
 const dotSep1 = (rule) => sep1(".", rule);
-/** @param {Rule} rule @returns {Rule} */
-const dotSep = (rule) => sep(".", rule);
 
+// Not `as`: Haxe only treats it as a keyword in `import a.B as C`.
 const RESERVED_KEYWORDS = [
   "abstract",
-  "as",
   "break",
   "case",
   "cast",
@@ -233,8 +234,8 @@ function classVar($, modifiers) {
       field(
         "name",
         choice(
-          $._identifier,
-          $._soft_keyword_ident,
+          $.identifier,
+          $.reification,
           alias($._name_conditional, $.conditional),
         ),
       ),
@@ -280,8 +281,9 @@ export default grammar({
     $._end_mark,
   ],
   externals: ($) => [
-    $.InlineXml,
-    $._float_trailing_dot,
+    $._trailing_dot_float,
+    $.markup,
+    $._error_sentinel,
     // The scanner reads every `#if`, to tell a conditional whose branches are
     // whole nodes from one that cuts a construct.
     "#if",
@@ -300,6 +302,27 @@ export default grammar({
     global: (_) => RESERVED_KEYWORDS,
   },
   conflicts: ($) => [
+    // `extern` is legal both as a TYPE modifier (`extern class Foo`) and as a
+    // FIELD modifier (`extern private static inline var W:Int = 1024;`), so a
+    // leading modifier run is ambiguous between opening a type declaration and
+    // opening one of its members until the next keyword settles it.
+    [
+      $.AbstractType,
+      $.ClassMethod,
+      $.ClassType,
+      $.ClassVar,
+      $.DefType,
+      $.EnumType,
+    ],
+    [
+      $.AbstractType,
+      $.ClassMethod,
+      $.ClassType,
+      $.ClassVar,
+      $.DefType,
+      $.EnumType,
+      $._conditional_body,
+    ],
     // A declarator in a var statement is ambiguous with itself: at `=` the
     // parser can take the initializer, or stop and let the enclosing EVars be
     // reduced so that `=` becomes an EBinop assignment. GLR has to carry both
@@ -310,23 +333,6 @@ export default grammar({
     [$.ETry],
     [$._catches],
     [$._catch_conditionals],
-    [
-      $.AbstractType,
-      $.ClassMethod,
-      $.ClassType,
-      $.ClassVar,
-      $.DefType,
-      $.EnumType,
-    ],
-    [
-      $.AbstractType,
-      $.ClassMethod,
-      $.ClassType,
-      $.ClassVar,
-      $.DefType,
-      $.EnumType,
-      $._conditional_body,
-    ],
     [$.AbstractType, $.ClassType, $.ClassVar, $.ClassMethod],
     [
       $.AbstractType,
@@ -335,24 +341,15 @@ export default grammar({
       $.ClassMethod,
       $._conditional_body,
     ],
-    [$.AbstractType, $.ClassType, $._conditional_body],
+    [$.AbstractType, $._conditional_body],
     [$.AbstractType, $.DefType, $.EnumType, $._conditional_body],
     [$.AbstractType, $.DefType, $.EnumType],
+    [$.EnumType, $._conditional_body],
     [$.ClassMethod, $._conditional_body],
+    [$.ClassType, $.ClassMethod, $._conditional_body],
     [$.ClassType, $.ClassMethod],
     [$.ClassType, $.ClassVar, $.ClassMethod, $._conditional_body],
     [$.ClassType, $.ClassVar, $.ClassMethod],
-    [$.ClassType, $.ClassVar, $.ClassMethod, $.DefType, $.EnumType],
-    [
-      $.ClassType,
-      $.ClassVar,
-      $.ClassMethod,
-      $.DefType,
-      $.EnumType,
-      $._conditional_body,
-    ],
-    [$.ClassType, $.DefType, $.EnumType, $._conditional_body],
-    [$.ClassType, $.DefType, $.EnumType],
     [$.ClassType, $._conditional_body],
     [$.ClassVar, $.ClassMethod, $._conditional_body],
     [$.ClassVar, $.ClassMethod],
@@ -361,19 +358,24 @@ export default grammar({
     [$.EBinop],
     [$.EBlock, $.EObjectDecl],
     [$.ECall, $.EFunction, $.ClassMethod],
+    [$.ECall, $.EFunction, $.ClassMethod, $._conditional_body],
     [$.ECall],
     [$.EFunction],
     [$.TypePath],
     [$._EConst, $.FunctionArg, $.compile_condition],
-    [$.FunctionArg, $.compile_condition],
     [$._EConst, $.FunctionArg],
+    [$._expr_meta, $.FunctionArg],
     [$._EConst, $._expr_lhs, $.compile_condition],
     [$._EConst, $._expr_lhs],
+    [$._expr_lhs, $.compile_condition],
     [$._EConst, $.compile_condition],
     [$.true, $.compile_condition],
     [$.false, $.compile_condition],
     [$.null, $.compile_condition],
     [$._Expr, $._expr_lhs],
+    // `(Int)` is a parenthesised type or the argument list of a Haxe 4
+    // function type; only a following `->` tells them apart.
+    [$._function_type_arg, $._base_type],
     [$._block_or_expr, $._comprehension_body],
     [$._block_or_expr],
     [$._base_type, $.optional],
@@ -381,30 +383,17 @@ export default grammar({
     [$._EConst, $._object_field],
     [$._class_field, $._conditional_body],
     [$._dot_path],
-    [$._expr_atom, $._expr_value],
-    [$._expr_lhs, $.compile_condition],
-    [$._expr_prim, $._expr_value],
-    [$._expr_value, $._Expr],
-    [$._expr_value, $._expr_lhs],
     [$._type_decl, $._class_field, $._conditional_body],
     [$._type_decl, $._conditional_body],
     [$.cases],
     [$.import, $._dot_path],
-    [$.ClassType, $.EnumType],
-    [$.FunctionArg, $.wildcard_pattern],
     [$._expr_prim],
     [$._expr_prim, $.ECall],
     [$._expr_prim, $.EObjectDecl],
     [$._expr_prim, $.EArrayDecl],
     [$.switch_case],
-    [$.EnumType, $.modifier],
-    [$.AbstractType, $.modifier],
-    [$.ClassType, $.modifier],
-    [$.ClassType, $.ClassMethod, $.modifier],
-    [$.ClassMethod, $.modifier],
     [$._EConst, $.ClassVar, $.ClassMethod],
     [$._EConst, $.ClassType, $.ClassVar, $.ClassMethod],
-    [$._soft_keyword_ident, $.compile_condition],
     [$.AbstractType, $.ClassType, $._module_modifier],
     [$.ClassType, $._module_modifier],
     [$.AbstractType, $.ClassType, $._module_modifier, $.DefType, $.EnumType],
@@ -412,16 +401,13 @@ export default grammar({
     [$.ECall, $.EFunction, $._module_method],
     [$._var_declarator, $._module_property],
     [$.EThrow, $._conditional_body],
-    [$.ClassVar, $.ClassMethod, $.modifier],
-    [$.ClassVar, $.modifier],
   ],
   inline: ($) => [
     $._semicolon,
     $.visibility,
     $.rest,
     $._expr_postfix,
-    $._identifier,
-    $._type_name,
+    $._arg_name,
   ],
   word: ($) => $.identifier,
   rules: {
@@ -458,6 +444,7 @@ export default grammar({
             optional(
               choice(
                 seq(".", $.wildcard),
+                // `in` is the older spelling of `as`.
                 seq(
                   choice("as", "in"),
                   field("alias", choice($.type_name, $.identifier)),
@@ -549,7 +536,8 @@ export default grammar({
         $.EObjectDecl,
         $.EArrayDecl,
         $.ENew,
-        $.InlineXml,
+        // `<div>…</div>`, see src/scanner.c
+        $.markup,
       ),
     _expr_meta: ($) =>
       choice(
@@ -565,15 +553,7 @@ export default grammar({
         $.type_trace,
         $.wildcard_pattern,
       ),
-    _expr_value: ($) =>
-      choice(
-        $._expr_postfix,
-        $._expr_atom,
-        $.EObjectDecl,
-        $.EArrayDecl,
-        $.ENew,
-      ),
-    _expr_lhs: ($) => choice($._identifier, $.EField, $.EArray),
+    _expr_lhs: ($) => choice($.identifier, $.EField, $.EArray),
 
     _block_or_expr: ($) =>
       choice(
@@ -590,11 +570,12 @@ export default grammar({
             "callee",
             choice(
               $._EParenthesis,
+              // A call or index result is callable too: `makeHandler()()`,
+              // `callbacks[i]()`.
               $.ECall,
               $.EArray,
               $.EField,
-              $._identifier,
-              $._soft_keyword_ident,
+              $.identifier,
               alias("abstract", $.identifier),
               // A function named `$`, as jQuery externs have it.
               alias("$", $.identifier),
@@ -605,6 +586,7 @@ export default grammar({
               $.null,
               $.ENew,
               $.ECheckType,
+              // `untyped $bget(b, pos)`, a target builtin
               $.reification,
             ),
           ),
@@ -619,9 +601,15 @@ export default grammar({
         seq(
           field("object", $._Expr),
           field("op", choice(".", "?.")),
+          optional("$"),
+          // As in Haxe, these keywords are field names after a dot,
+          // `haxe.macro.Context`.
           field(
             "name",
-            choice($._identifier, $._soft_keyword_ident, $._keyword_field_name),
+            choice(
+              $.identifier,
+              alias(choice("macro", "extern", "function", "new"), $.identifier),
+            ),
           ),
         ),
       ),
@@ -641,8 +629,7 @@ export default grammar({
         $.null,
         $.this,
         $.super,
-        $._identifier,
-        $._soft_keyword_ident,
+        $.identifier,
         // The value an abstract wraps, inside its own methods. Below the
         // modifier, which is what `abstract` before a declaration is.
         prec.dynamic(-1, prec(-1, alias("abstract", $.identifier))),
@@ -650,12 +637,17 @@ export default grammar({
     _EParenthesis: ($) => prec(PREC.PRIMARY, seq("(", $._Expr, ")")),
     ENew: ($) =>
       choice(
-        prec.left(PREC.CALL, seq("new", $.TypePath, "(", commaSep($._Expr), ")")),
-        // Above the plain form, or `inline` would start a call of the result.
-        prec.left(
-          PREC.CALL + 1,
-          seq("inline", "new", $.TypePath, "(", commaSep($._Expr), ")"),
-        ),
+        prec.left(PREC.CALL, seq("new", $._new_call)),
+        // `inline new Point()` inlines the constructor; preferred over
+        // reading `inline` as applying to a call on the new object.
+        prec.left(PREC.CALL + 1, seq("inline", "new", $._new_call)),
+      ),
+    _new_call: ($) =>
+      seq(
+        choice($.TypePath, $.reification),
+        "(",
+        commaSep($._Expr),
+        ")",
       ),
     EFunction: ($) =>
       prec.right(PREC.CONTROL - 1, seq(optional("inline"), $._function_decl)),
@@ -665,7 +657,7 @@ export default grammar({
         seq(
           choice(
             seq("(", ")"),
-            field("args", choice($._identifier, alias("_", $.identifier))),
+            field("args", $._arg_name),
             seq(field("args", $._function_args), optional($._type_annotation)),
           ),
           "->",
@@ -683,11 +675,10 @@ export default grammar({
     _var_declarator: ($) =>
       seq(
         optional($._metadata),
-        field("name", choice($._identifier, $._soft_keyword_ident)),
+        // `var $name = …` in a macro.
+        field("name", choice($.identifier, $.reification)),
         optional(field("type", $._type_annotation)),
-        optional(
-          seq("=", field("value", choice(prec(1, $.InlineXml), $._Expr))),
-        ),
+        optional(seq("=", field("value", $._Expr))),
       ),
     ETernary: ($) =>
       prec.right(
@@ -706,6 +697,7 @@ export default grammar({
           ops: [
             "=>",
             "=",
+            "??=",
             "+=",
             "-=",
             "*=",
@@ -719,7 +711,6 @@ export default grammar({
             ">>>=",
             "&&=",
             "||=",
-            "??=",
           ],
           prec: PREC.ASSIGN,
           assoc: "right",
@@ -758,8 +749,9 @@ export default grammar({
         prec.right(
           PREC.UNARY,
           seq(
+            // `...` is the spread, `f(...args)`.
             field("op", choice("++", "--", "+", "-", "!", "~", "...")),
-            field("operand", choice($._expr_value, $.EUnop)),
+            field("operand", $._Expr),
           ),
         ),
         $._postfix_unop,
@@ -963,15 +955,20 @@ export default grammar({
     cases: ($) => repeat1($.switch_case),
     // `case var x:` binds `x` as a capture. Precedence above a type annotation
     // so the trailing `:` is the case colon, not the start of `var x : T`.
-    capture_variable: ($) =>
-      prec(PREC.TYPE_ANNOTATION + 1, seq("var", field("name", $._identifier))),
+    _capture_variable: ($) =>
+      prec(PREC.TYPE_ANNOTATION + 1, seq("var", field("name", $.identifier))),
     switch_case: ($) =>
       prec.dynamic(
         -1,
         seq(
           "case",
-          field("patterns", commaSep1(choice($._Expr, $.capture_variable))),
-          optional(seq("if", "(", field("guard", $._Expr), ")")),
+          field(
+            "patterns",
+            commaSep1(choice($._Expr, alias($._capture_variable, $.EVars))),
+          ),
+          // The guard is any expression; `if (x > 0)` is just a
+          // parenthesised one.
+          optional(seq("if", field("guard", $._Expr))),
           ":",
           field("body", repeat($._case_statement)),
         ),
@@ -1031,7 +1028,7 @@ export default grammar({
       seq(
         "catch",
         "(",
-        field("name", $._identifier),
+        field("name", choice($.identifier, $.reification)),
         optional($._type_annotation),
         ")",
         field("body", $._block_or_expr),
@@ -1058,27 +1055,35 @@ export default grammar({
           "macro",
           choice(
             $._Expr,
-            $.ClassType,
+            // A type, `macro :Array<$t>`.
+            seq(":", $.ComplexType),
+            // A class whose fields are spliced elsewhere; the name is optional.
             alias($._macro_class, $.ClassType),
             $.EnumType,
-            $._type_annotation,
           ),
         ),
       ),
-    // `macro class { ... }`: the fields of a class that has no name.
     _macro_class: ($) =>
-      seq(field("kind", "class"), "{", repeat($._class_field), "}"),
+      seq(
+        field("kind", "class"),
+        optional($._type_decl_signature),
+        repeat(
+          choice(
+            seq("extends", field("extends", $.TypePath)),
+            seq("implements", field("implements", $.TypePath)),
+          ),
+        ),
+        "{",
+        repeat($._class_field),
+        "}",
+      ),
     reification: ($) =>
       prec(
         PREC.UNARY,
         choice(
-          seq(
-            "$",
-            choice(
-              token.immediate(/[a-zA-Z_][a-zA-Z0-9_]*/), // identifier
-              seq(token.immediate("{"), $._Expr, "}"),
-            ),
-          ),
+          // Single token so `$typeof` / `$typePath` out-munch `"$type"`.
+          token(/\$[a-zA-Z_][a-zA-Z0-9_]*/),
+          seq("$", token.immediate("{"), $._Expr, "}"),
           seq(token(/\$e\s*\{/), $._Expr, "}"),
           seq(token(/\$a\s*\{/), commaSep($._Expr), "}"),
           seq(
@@ -1103,8 +1108,8 @@ export default grammar({
     TypePath: ($) =>
       seq(
         repeat(seq(field("pack", $.package_name), ".")),
-        field("name", $._type_name),
-        optional(field("sub", prec.left(PREC.PRIMARY, seq(".", $._identifier)))),
+        field("name", $.type_name),
+        optional(field("sub", prec.left(PREC.PRIMARY, seq(".", $.identifier)))),
         optional(field("params", $._type_arguments)),
       ),
 
@@ -1122,6 +1127,41 @@ export default grammar({
             seq(field("arg", $._base_type), "->", field("ret", $.ComplexType)),
           ),
         ),
+        // Haxe 4 function types: `() -> Void`, `(Int, String) -> Void`,
+        // `(a:Int, ?b:String) -> Void`. A single unnamed argument, `(Int) ->
+        // Void`, also matches the old form with a parenthesised argument; the
+        // dynamic precedence picks this reading.
+        prec.dynamic(
+          1,
+          seq(
+            "(",
+            commaSep(field("arg", $._function_type_arg)),
+            optional(","),
+            ")",
+            "->",
+            field("ret", $.ComplexType),
+          ),
+        ),
+      ),
+
+    _function_type_arg: ($) => choice($.ComplexType, $.FunctionTypeArg),
+
+    FunctionTypeArg: ($) =>
+      seq(
+        optional($.optional),
+        optional("..."),
+        // After `(` in a type the lexer cannot yet tell an argument name from
+        // a type, and prefers `type_name`/`package_name`; accept all three.
+        field(
+          "name",
+          choice(
+            $.identifier,
+            alias($.package_name, $.identifier),
+            alias($.type_name, $.identifier),
+          ),
+        ),
+        ":",
+        field("type", $.ComplexType),
       ),
 
     _base_type: ($) =>
@@ -1129,28 +1169,21 @@ export default grammar({
         //field("TPath", prec(PREC.PRIMARY, $.TypePath)),
         prec(PREC.PRIMARY, $.TypePath),
         $.TAnonymous,
+        seq("(", choice($.ComplexType, $.FunctionTypeArg), ")"),
+        // In macros, `macro :Null<$t>` and `macro :$tp<Int>`.
+        prec.right(
+          seq($.reification, optional(field("params", $._type_arguments))),
+        ),
         // The conditional may choose the type the parameters are applied to:
         // `Map<Int, #if hl hl.NativeArray #else Array #end<T>>`.
         prec.right(
-          seq($.TConditional, optional(field("params", $._type_arguments))),
+          seq(
+            alias($._type_conditional, $.conditional),
+            optional(field("params", $._type_arguments)),
+          ),
         ),
-        $._ct_paren, // ( T ) and function-arg lists: (), (T, U), (a:T, ?b:U)
         prec.right(seq("?", $._base_type)), // TOptional: ?Int
         prec.right(seq("...", $._base_type)), // TRest: ...Int -> haxe.Rest<Int>
-      ),
-
-    // Parenthesised type: a single (T) or a function-type argument list
-    // (a:T, ?b:U). Whether it is a real arg list is decided by a following "->".
-    _ct_paren: ($) =>
-      seq("(", commaSep($._ct_fun_param), optional(","), ")"),
-    _ct_fun_param: ($) => choice($._ct_fun_param_named, $.ComplexType),
-    _ct_fun_param_named: ($) =>
-      seq(
-        optional($.optional),
-        optional("..."),
-        field("name", choice($._identifier, alias($.package_name, $.identifier))),
-        ":",
-        field("type", $.ComplexType),
       ),
 
     TAnonymous: ($) =>
@@ -1171,22 +1204,22 @@ export default grammar({
     _optional_field: ($) =>
       seq(
         $.optional,
-        field("name", $._identifier),
+        field("name", $.identifier),
         ":",
         field("type", $.ComplexType),
       ),
     Field: ($) =>
       seq(
         optional($.optional),
-        field("name", $._identifier),
+        field("name", $.identifier),
         ":",
         field("type", $.ComplexType),
       ),
 
     TypeParameter: ($) =>
       seq(
-        optional(field("meta", $._metadata)),
-        field("name", $._type_name),
+        optional($._metadata),
+        field("name", choice($.type_name, $.reification)),
         optional(seq(":", field("constraint", $.ComplexType))),
         optional(seq("=", field("default", $.ComplexType))),
       ),
@@ -1200,27 +1233,26 @@ export default grammar({
         seq(
           "@",
           optional(token.immediate(":")),
+          // Names may be dotted, `@:flash.property`, and may be keywords,
+          // `@:extern`, so they're lexed as one token rather than identifiers.
           field(
             "name",
-            seq(
-              $._metadata_name_component,
-              repeat(seq(token.immediate("."), $._metadata_name_component)),
+            alias(
+              token.immediate(/[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)*/),
+              $.identifier,
             ),
           ),
-          // Args `(` must immediately follow the name. With a space, the parens
-          // belong to a following expression so `@:privateAccess (a.b)` is an
-          // EMeta-prefixed expression, not a metadata argument list.
+          // As in Haxe, arguments must follow the name directly;
+          // `@:privateAccess (cast x : T).f` is metadata on an expression.
           optional(
             seq(token.immediate("("), field("params", commaSep($._Expr)), ")"),
           ),
         ),
       ),
-    _metadata_name_component: ($) =>
-      choice(
-        $.identifier,
-        ...RESERVED_KEYWORDS.map((kw) => alias(kw, $.identifier)),
-      ),
 
+    // `_` is lexed as a wildcard but is an ordinary argument name, `(_, _) -> 0`.
+    _arg_name: ($) =>
+      choice($.identifier, alias($.wildcard_pattern, $.identifier)),
     FunctionArg: ($) =>
       //ISSUE: without dynamic ECast fails
       prec.dynamic(
@@ -1229,9 +1261,7 @@ export default grammar({
           optional($._metadata),
           optional($.optional),
           optional(field("rest", $.rest)),
-          // `_` is the wildcard keyword token; accept it as a parameter name so
-          // `(_) -> e` is an arrow function, not a parenthesised wildcard.
-          field("name", choice($._identifier, alias("_", $.identifier))),
+          field("name", choice($._arg_name, $.reification)),
           optional(field("type", $._type_annotation)),
           optional(seq("=", field("value", $._Expr))),
         ),
@@ -1253,6 +1283,7 @@ export default grammar({
         optional(repeat1(choice($.visibility, "enum", "extern"))),
         "abstract",
         $._type_decl_signature,
+        // `@:coreType abstract Int64 {}` has no underlying type
         optional(seq("(", field("type", $.ComplexType), ")")),
         repeat(
           choice(
@@ -1288,14 +1319,14 @@ export default grammar({
       seq(
         "#if",
         $.compile_condition,
-        $._identifier,
+        $.identifier,
         repeat(alias($._name_conditional_elseif, $.conditional_elseif)),
         optional(alias($._name_conditional_else, $.conditional_else)),
         $.conditional_end,
       ),
     _name_conditional_elseif: ($) =>
-      seq("#elseif", $.compile_condition, $._identifier),
-    _name_conditional_else: ($) => seq("#else", $._identifier),
+      seq("#elseif", $.compile_condition, $.identifier),
+    _name_conditional_else: ($) => seq("#else", $.identifier),
     property_accessor: ($) =>
       seq(
         "(",
@@ -1346,7 +1377,7 @@ export default grammar({
     _module_property: ($) =>
       seq(
         choice("var", "final"),
-        field("name", $._identifier),
+        field("name", $.identifier),
         $.property_accessor,
         optional($._type_annotation),
         choice(seq("=", $._Expr, optional($._semicolon)), $._semicolon),
@@ -1391,11 +1422,10 @@ export default grammar({
         optional(
           field(
             "name",
-            choice($._identifier, alias("new", $.identifier), $._soft_keyword_ident),
+            choice($.identifier, alias("new", $.identifier), $.reification),
           ),
         ),
-        // Type parameters may appear without a name, e.g. the anonymous generic
-        // function expression `function<T>(a:T):T {}` used as a metadata arg.
+        // Anonymous functions take type parameters too, `function<T>(x:T)`
         optional(field("params", $._type_params)),
         $._function_args,
         optional(field("ret", $._type_annotation)),
@@ -1403,10 +1433,14 @@ export default grammar({
       ),
 
     _type_decl_signature: ($) =>
-      seq(field("name", $._type_name), optional($._type_params)),
+      seq(
+        field("name", choice($.type_name, $.reification)),
+        optional($._type_params),
+      ),
 
     // ------------------------------------------------------------------------
 
+    // Haxe 4.3 type suffixes: `3i64`, `0xFFu32`, `1.5f64`.
     Int: (_) =>
       choice(
         /0x[a-fA-F\d][a-fA-F\d_]*_?[iu]\d+/,
@@ -1431,10 +1465,8 @@ export default grammar({
         /\d[\d_]*[eE][+-]?\d[\d_]*_?f\d+/,
         /\d[\d_]*[eE][+-]?\d[\d_]*/,
         /\d[\d_]*_?f\d+/,
-        // Trailing-dot float `N.` (e.g. `0.`, `1000.`). An external token so the
-        // lexer can look past the dot and decline when the next char begins an
-        // interval `...` or a field access, which a regex (no lookahead) cannot.
-        $._float_trailing_dot,
+        // Trailing-dot float `N.` (e.g. `0.`, `1000.`), see src/scanner.c.
+        $._trailing_dot_float,
       ),
 
     String: ($) =>
@@ -1450,7 +1482,7 @@ export default grammar({
               alias(token.immediate(prec(2, "$$")), $.escape_sequence),
               $.escape_sequence,
               $.interpolation,
-              // A `$` that starts no interpolation is a literal: `'^[a-z]+$'`.
+              // A `$` that starts no interpolation is literal, `'$'.code`.
               alias("$", $.fragment),
             ),
           ),
@@ -1473,7 +1505,7 @@ export default grammar({
       seq(
         "$",
         choice(
-          // Precedence over `fragment`, which is also valid after a literal `$`.
+          // Above `fragment`, which may also follow a lone `$`.
           seq(token.immediate(prec(2, "{")), $._Expr, "}"),
           alias(
             token.immediate(prec(2, /[a-zA-Z_][a-zA-Z0-9_]*/)),
@@ -1530,46 +1562,15 @@ export default grammar({
     // ------------------------------------------------------------------------
 
     visibility: (_) => choice("public", "private"),
-    // Field modifier keywords, usable as a lone `#if ... #end` conditional body.
-    // Higher precedence so a bare modifier token inside a conditional resolves
-    // to this rule rather than starting a class field / inline-call expression.
-    // `final` and `enum` also open a declaration (`final x:T;`, `enum E {}`), so
-    // they get no such precedence and are left to the declared conflicts.
-    modifier: (_) =>
-      choice(
-        prec(
-          30,
-          choice("inline", "static", "dynamic", "override", "extern", "overload"),
-        ),
-        "final",
-        "enum",
-        // Also opens an expression (`macro e`), which a branch may hold too.
-        "macro",
-      ),
 
-    // Declared before `identifier` so that it is the token the lexer picks in
-    // the one place both may start, a parenthesised type: `(h3d.Engine) -> Void`
-    // against `(a : Int) -> Void`.
-    package_name: (_) => /[a-z_][a-zA-Z0-9_]*/,
+    // Declared before `identifier` so it wins in `(h3d.Engine) -> Void`
+    // without needing lexical `prec(1)`, which would otherwise outrank keyword
+    // type arguments (`Map<default, Int>`, `Foo<null>`).
+    // Like Haxe, case is decided by the first letter after any leading
+    // underscores, so `__Int64` is a type and `_impl` a package.
+    package_name: (_) => /_*[a-z][a-zA-Z0-9_]*/,
     identifier: (_) => /[a-zA-Z_][a-zA-Z0-9_]*/,
-    dollar_identifier: (_) => /\$[a-zA-Z_][a-zA-Z0-9_]*/,
-    _identifier: ($) =>
-      choice($.identifier, alias($.dollar_identifier, $.identifier)),
-    // `as` is a reserved keyword (used in `import ... as`), but the compiler also
-    // accepts it as a plain identifier for fields, methods, variables and calls.
-    // (`from`/`to` are not reserved, so they already work as identifiers.)
-    _soft_keyword_ident: ($) => alias("as", $.identifier),
-    // After a dot the compiler takes a keyword as a plain field name
-    // (parser.ml `parse_field`), which is how `haxe.macro.Context` is spelled.
-    _keyword_field_name: ($) =>
-      alias(choice("macro", "extern", "new"), $.identifier),
-    // Higher lexical precedence so an uppercase word prefers `type_name` over
-    // `identifier` in states where both are valid (e.g. unnamed function-type
-    // args `(Int, String) -> T`); lowercase words still fall back to identifier.
-    // Leading underscores as in the compiler's `idtype`: `__Int64`, `_Startup`.
     type_name: (_) => token(prec(1, /_*[A-Z][a-zA-Z0-9_]*/)),
-    _type_name: ($) =>
-      choice($.type_name, alias($.dollar_identifier, $.type_name)),
 
     optional: (_) => "?",
     wildcard: (_) => "*",
@@ -1604,17 +1605,6 @@ export default grammar({
       seq("#elseif", $.compile_condition, repeat($._expr_conditional_body)),
     _expr_conditional_else: ($) =>
       seq("#else", repeat($._expr_conditional_body)),
-    // Conditional in type position, whose branches are types:
-    // `var buf : #if flash flash.utils.ByteArray #else StringBuf #end;`.
-    TConditional: ($) =>
-      seq(
-        "#if",
-        $.compile_condition,
-        $.ComplexType,
-        repeat(seq("#elseif", $.compile_condition, $.ComplexType)),
-        optional(seq("#else", $.ComplexType)),
-        $.conditional_end,
-      ),
     compile_condition: ($) =>
       choice(
         $.identifier,
@@ -1634,19 +1624,26 @@ export default grammar({
         $.Float,
         $.String,
         seq("(", $.compile_condition, ")"),
+        // `version("1.12.0")`. The `(` must follow the name directly, or
+        // `#if js (a) #end` would read as a call.
+        prec(
+          8,
+          seq(
+            $.identifier,
+            token.immediate("("),
+            commaSep($.compile_condition),
+            ")",
+          ),
+        ),
         prec.left(
           7,
           seq(
             $.compile_condition,
-            ".",
+            token.immediate("."),
             choice($.identifier, alias(choice(...RESERVED_KEYWORDS), $.identifier)),
           ),
         ),
-        // Function-call form, e.g. `version("1.10.0")` in `#if (hl_ver >= version(...))`.
-        prec.left(7, seq($.compile_condition, "(", commaSep($.compile_condition), ")")),
-        // Above the call, or the `(` of the branch would be its arguments:
-        // `#if !lua (x : T).f(); #end`.
-        prec.right(8, seq("!", $.compile_condition)),
+        prec.right(6, seq("!", $.compile_condition)),
         prec.left(
           5,
           seq($.compile_condition, choice("*", "/", "%"), $.compile_condition),
@@ -1684,9 +1681,35 @@ export default grammar({
         $._expr_statement,
         $._type_decl,
         $.visibility,
-        // Lone field-modifier keywords, e.g. `public #if !cppia inline #end function`.
-        $.modifier,
-        // Class-heritage clauses, e.g. `extends D #if !flag implements Dynamic #end`.
+        // A modifier only some targets get, `#if !hl inline #end`. Least
+        // preferred, so `#if x inline function f() {} #end` stays a method.
+        prec.dynamic(
+          -1,
+          choice(
+            "inline",
+            "static",
+            "extern",
+            "override",
+            "dynamic",
+            "overload",
+            "macro",
+            "final",
+            "enum",
+          ),
+        ),
+        // An `if` whose body follows `#end`, `#if c if (x) #end { … }` and
+        // `#if c if (x) a; else #end b;`.
+        prec.dynamic(
+          -1,
+          seq(
+            "if",
+            "(",
+            field("cond", $._Expr),
+            ")",
+            optional(seq(field("if", $._block_or_expr), "else")),
+          ),
+        ),
+        // `class C #if !strict implements Dynamic #end {`
         seq("extends", field("extends", $.TypePath)),
         seq("implements", field("implements", $.TypePath)),
         $.conditional_error,
@@ -1703,13 +1726,19 @@ export default grammar({
         $._catch,
         $.switch_case,
         $.switch_default,
-        // The end of the expression before it: `a == b #if x && c #end`.
+        // The end of the expression before it: `a == b #if x && c #end`,
+        // `s #if sys .replace("\x00", "\\x00") #end`.
         $.conditional_binop,
+        prec.right(
+          seq(
+            choice(".", "?."),
+            field("name", $.identifier),
+            optional(seq("(", field("args", condList($, $._Expr)), ")")),
+          ),
+        ),
         // The result type of the function before it: `f() #if x : T #end {`.
         $._type_annotation,
-        // `else` across the boundary: `#if x if (a) b; else #end c;` and
-        // `if (a) b; #if x else c; #end`.
-        alias($._if_else_open, $.EIf),
+        // `else` across the boundary: `if (a) b; #if x else c; #end`.
         seq("else", field("else", $._block_or_expr)),
         // The keyword of the call after it: `#if x rethrow #else throw #end (e)`.
         "throw",
@@ -1719,19 +1748,19 @@ export default grammar({
         field("op", choice("||", "&&", "|", "^", "&")),
         field("right", $._Expr),
       ),
-    // Same precedence as EIf, or the parser would close the `if` before `else`.
-    _if_else_open: ($) =>
-      prec.right(
-        PREC.CONTROL + 1,
-        seq(
-          "if",
-          "(",
-          field("cond", $._Expr),
-          ")",
-          field("if", $._block_or_expr),
-          "else",
-        ),
+    // `#if` used as a type, `var b:#if js A #else B #end;`.
+    _type_conditional: ($) =>
+      seq(
+        "#if",
+        $.compile_condition,
+        $.ComplexType,
+        repeat(alias($._type_conditional_elseif, $.conditional_elseif)),
+        optional(alias($._type_conditional_else, $.conditional_else)),
+        $.conditional_end,
       ),
+    _type_conditional_elseif: ($) =>
+      seq("#elseif", $.compile_condition, $.ComplexType),
+    _type_conditional_else: ($) => seq("#else", $.ComplexType),
     conditional_elseif: ($) =>
       seq("#elseif", $.compile_condition, repeat($._conditional_body)),
     conditional_else: ($) => seq("#else", repeat($._conditional_body)),

@@ -10,15 +10,17 @@ typedef Cb = (?x:Int, y:String) -> Bool;
   (DefType
     (type_name)
     (ComplexType
-      (optional)
-      (identifier)
-      (ComplexType
-        (TypePath
-          (type_name)))
-      (identifier)
-      (ComplexType
-        (TypePath
-          (type_name)))
+      (FunctionTypeArg
+        (optional)
+        (identifier)
+        (ComplexType
+          (TypePath
+            (type_name))))
+      (FunctionTypeArg
+        (identifier)
+        (ComplexType
+          (TypePath
+            (type_name))))
       (ComplexType
         (TypePath
           (type_name))))))

@@ -1,10 +1,5 @@
 [
   {
-    "type": "",
-    "named": false,
-    "fields": {}
-  },
-  {
     "type": "AbstractType",
     "named": true,
     "fields": {
@@ -26,6 +21,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "reification",
+            "named": true
+          },
           {
             "type": "type_name",
             "named": true
@@ -223,10 +222,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -252,6 +247,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -290,6 +289,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -385,6 +388,10 @@
         "required": false,
         "types": [
           {
+            "type": "reification",
+            "named": true
+          },
+          {
             "type": "type_name",
             "named": true
           }
@@ -428,6 +435,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -556,10 +567,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -585,6 +592,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -683,10 +694,6 @@
             "named": false
           },
           {
-            "type": ":",
-            "named": false
-          },
-          {
             "type": "<",
             "named": false
           },
@@ -711,6 +718,10 @@
             "named": true
           },
           {
+            "type": "FunctionTypeArg",
+            "named": true
+          },
+          {
             "type": "Int",
             "named": true
           },
@@ -727,11 +738,11 @@
             "named": true
           },
           {
-            "type": "TConditional",
+            "type": "TypePath",
             "named": true
           },
           {
-            "type": "TypePath",
+            "type": "conditional",
             "named": true
           },
           {
@@ -743,15 +754,11 @@
             "named": true
           },
           {
-            "type": "identifier",
-            "named": true
-          },
-          {
             "type": "null",
             "named": true
           },
           {
-            "type": "optional",
+            "type": "reification",
             "named": true
           },
           {
@@ -761,16 +768,6 @@
           {
             "type": "~",
             "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
           }
         ]
       },
@@ -853,20 +850,10 @@
             "named": true
           }
         ]
-      },
-      "type": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "ComplexType",
-            "named": true
-          }
-        ]
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
@@ -874,11 +861,11 @@
           "named": true
         },
         {
-          "type": "TAnonymous",
+          "type": "FunctionTypeArg",
           "named": true
         },
         {
-          "type": "TConditional",
+          "type": "TAnonymous",
           "named": true
         },
         {
@@ -886,7 +873,11 @@
           "named": true
         },
         {
-          "type": "optional",
+          "type": "conditional",
+          "named": true
+        },
+        {
+          "type": "reification",
           "named": true
         }
       ]
@@ -900,6 +891,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "reification",
+            "named": true
+          },
           {
             "type": "type_name",
             "named": true
@@ -1053,10 +1048,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -1082,6 +1073,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -1235,10 +1230,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -1264,6 +1255,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -1415,10 +1410,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -1444,6 +1435,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -1632,10 +1627,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -1661,6 +1652,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -1830,10 +1825,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -1859,6 +1850,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -2174,10 +2169,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -2207,6 +2198,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -2358,10 +2353,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -2387,6 +2378,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -2554,10 +2549,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -2583,6 +2574,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -2736,10 +2731,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -2765,6 +2756,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -2924,10 +2919,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -2953,6 +2944,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -3122,10 +3117,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -3151,6 +3142,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -3335,10 +3330,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -3364,6 +3355,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -3541,10 +3536,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -3570,6 +3561,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -3723,10 +3718,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -3752,6 +3743,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -3959,10 +3954,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -3988,6 +3979,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -4026,6 +4021,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -4203,10 +4202,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -4232,6 +4227,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -4389,10 +4388,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -4418,6 +4413,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -4575,10 +4574,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -4604,6 +4599,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -4763,10 +4762,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -4792,6 +4787,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -4953,10 +4952,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -4986,6 +4981,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -5158,10 +5157,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -5187,6 +5182,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -5348,10 +5347,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -5377,6 +5372,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -5555,10 +5554,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -5584,6 +5579,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -5743,10 +5742,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -5772,6 +5767,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -5925,10 +5924,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -5954,6 +5949,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -6107,10 +6106,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -6136,6 +6131,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -6295,10 +6294,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -6324,6 +6319,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -6487,10 +6486,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -6516,6 +6511,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -6554,6 +6553,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -6682,10 +6685,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -6711,6 +6710,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -6903,10 +6906,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -6932,6 +6931,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -7083,10 +7086,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -7112,6 +7111,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -7155,6 +7158,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -7294,10 +7301,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -7323,6 +7326,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -7496,10 +7503,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -7525,6 +7528,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -7678,10 +7685,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -7707,6 +7710,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -7844,6 +7851,10 @@
         "required": true,
         "types": [
           {
+            "type": "reification",
+            "named": true
+          },
+          {
             "type": "type_name",
             "named": true
           }
@@ -7916,6 +7927,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -8065,10 +8080,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -8094,6 +8105,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -8143,6 +8158,42 @@
     }
   },
   {
+    "type": "FunctionTypeArg",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ComplexType",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "optional",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "Int",
     "named": true,
     "fields": {}
@@ -8152,13 +8203,9 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": ".",
-            "named": false
-          },
           {
             "type": "identifier",
             "named": true
@@ -8290,10 +8337,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -8319,6 +8362,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -8420,29 +8467,6 @@
     }
   },
   {
-    "type": "TConditional",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "ComplexType",
-          "named": true
-        },
-        {
-          "type": "compile_condition",
-          "named": true
-        },
-        {
-          "type": "conditional_end",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "TypeParameter",
     "named": true,
     "fields": {
@@ -8466,26 +8490,30 @@
           }
         ]
       },
-      "meta": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "MetaDataEntry",
-            "named": true
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "reification",
+            "named": true
+          },
           {
             "type": "type_name",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "MetaDataEntry",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -8599,22 +8627,6 @@
     }
   },
   {
-    "type": "capture_variable",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "cases",
     "named": true,
     "fields": {},
@@ -8685,6 +8697,192 @@
     "named": true,
     "extra": true,
     "fields": {
+      "args": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": true,
         "required": false,
@@ -8810,7 +9008,185 @@
             "named": true
           },
           {
-            "type": "InlineXml",
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
+      "cond": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
             "named": true
           },
           {
@@ -8839,6 +9215,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -8996,10 +9376,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -9025,6 +9401,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -9067,6 +9447,192 @@
           }
         ]
       },
+      "if": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "implements": {
         "multiple": true,
         "required": false,
@@ -9097,6 +9663,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -9232,10 +9802,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -9261,6 +9827,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -9312,6 +9882,10 @@
         },
         {
           "type": "ClassVar",
+          "named": true
+        },
+        {
+          "type": "ComplexType",
           "named": true
         },
         {
@@ -9435,10 +10009,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -9499,7 +10069,7 @@
           "named": true
         },
         {
-          "type": "modifier",
+          "type": "markup",
           "named": true
         },
         {
@@ -9696,10 +10266,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -9725,6 +10291,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -9763,6 +10333,192 @@
     "type": "conditional_else",
     "named": true,
     "fields": {
+      "args": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": true,
         "required": false,
@@ -9888,7 +10644,185 @@
             "named": true
           },
           {
-            "type": "InlineXml",
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
+      "cond": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
             "named": true
           },
           {
@@ -9917,6 +10851,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -10074,10 +11012,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -10103,6 +11037,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -10145,6 +11083,192 @@
           }
         ]
       },
+      "if": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "implements": {
         "multiple": true,
         "required": false,
@@ -10175,6 +11299,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -10310,10 +11438,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -10339,6 +11463,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -10390,6 +11518,10 @@
         },
         {
           "type": "ClassVar",
+          "named": true
+        },
+        {
+          "type": "ComplexType",
           "named": true
         },
         {
@@ -10513,10 +11645,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -10561,7 +11689,7 @@
           "named": true
         },
         {
-          "type": "modifier",
+          "type": "markup",
           "named": true
         },
         {
@@ -10611,6 +11739,192 @@
     "type": "conditional_elseif",
     "named": true,
     "fields": {
+      "args": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": true,
         "required": false,
@@ -10736,7 +12050,185 @@
             "named": true
           },
           {
-            "type": "InlineXml",
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
+      "cond": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
             "named": true
           },
           {
@@ -10765,6 +12257,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -10922,10 +12418,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -10951,6 +12443,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -10993,6 +12489,192 @@
           }
         ]
       },
+      "if": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          },
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "EArray",
+            "named": true
+          },
+          {
+            "type": "EArrayDecl",
+            "named": true
+          },
+          {
+            "type": "EArrowFunction",
+            "named": true
+          },
+          {
+            "type": "EBinop",
+            "named": true
+          },
+          {
+            "type": "EBlock",
+            "named": true
+          },
+          {
+            "type": "EBreak",
+            "named": true
+          },
+          {
+            "type": "ECall",
+            "named": true
+          },
+          {
+            "type": "ECast",
+            "named": true
+          },
+          {
+            "type": "ECheckType",
+            "named": true
+          },
+          {
+            "type": "EContinue",
+            "named": true
+          },
+          {
+            "type": "EField",
+            "named": true
+          },
+          {
+            "type": "EFor",
+            "named": true
+          },
+          {
+            "type": "EFunction",
+            "named": true
+          },
+          {
+            "type": "EIf",
+            "named": true
+          },
+          {
+            "type": "EMeta",
+            "named": true
+          },
+          {
+            "type": "ENew",
+            "named": true
+          },
+          {
+            "type": "EObjectDecl",
+            "named": true
+          },
+          {
+            "type": "EReturn",
+            "named": true
+          },
+          {
+            "type": "ESwitch",
+            "named": true
+          },
+          {
+            "type": "ETernary",
+            "named": true
+          },
+          {
+            "type": "EThrow",
+            "named": true
+          },
+          {
+            "type": "ETry",
+            "named": true
+          },
+          {
+            "type": "EUnop",
+            "named": true
+          },
+          {
+            "type": "EUntyped",
+            "named": true
+          },
+          {
+            "type": "EVars",
+            "named": true
+          },
+          {
+            "type": "EWhile",
+            "named": true
+          },
+          {
+            "type": "Float",
+            "named": true
+          },
+          {
+            "type": "Int",
+            "named": true
+          },
+          {
+            "type": "Regexp",
+            "named": true
+          },
+          {
+            "type": "String",
+            "named": true
+          },
+          {
+            "type": "conditional",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "reification",
+            "named": true
+          },
+          {
+            "type": "super",
+            "named": true
+          },
+          {
+            "type": "this",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "type_trace",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
       "implements": {
         "multiple": true,
         "required": false,
@@ -11023,6 +12705,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "reification",
             "named": true
           }
         ]
@@ -11158,10 +12844,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -11187,6 +12869,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -11238,6 +12924,10 @@
         },
         {
           "type": "ClassVar",
+          "named": true
+        },
+        {
+          "type": "ComplexType",
           "named": true
         },
         {
@@ -11358,10 +13048,6 @@
         },
         {
           "type": "Float",
-          "named": true
-        },
-        {
-          "type": "InlineXml",
           "named": true
         },
         {
@@ -11413,7 +13099,7 @@
           "named": true
         },
         {
-          "type": "modifier",
+          "type": "markup",
           "named": true
         },
         {
@@ -11678,10 +13364,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -11707,6 +13389,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -11743,24 +13429,17 @@
   {
     "type": "macro",
     "named": true,
-    "fields": {
-      "type": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "ComplexType",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "ClassType",
+          "named": true
+        },
+        {
+          "type": "ComplexType",
           "named": true
         },
         {
@@ -11876,10 +13555,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -11905,6 +13580,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -11937,11 +13616,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "modifier",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "module",
@@ -12096,10 +13770,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -12137,6 +13807,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -12390,10 +14064,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -12419,6 +14089,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -12586,10 +14260,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -12615,6 +14285,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -12768,10 +14442,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -12797,6 +14467,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -12954,10 +14628,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -12967,10 +14637,6 @@
           },
           {
             "type": "String",
-            "named": true
-          },
-          {
-            "type": "capture_variable",
             "named": true
           },
           {
@@ -12987,6 +14653,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -13150,10 +14820,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -13179,6 +14845,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -13348,10 +15018,6 @@
             "named": true
           },
           {
-            "type": "InlineXml",
-            "named": true
-          },
-          {
             "type": "Int",
             "named": true
           },
@@ -13377,6 +15043,10 @@
           },
           {
             "type": "macro",
+            "named": true
+          },
+          {
+            "type": "markup",
             "named": true
           },
           {
@@ -13523,10 +15193,6 @@
           "named": true
         },
         {
-          "type": "InlineXml",
-          "named": true
-        },
-        {
           "type": "Int",
           "named": true
         },
@@ -13552,6 +15218,10 @@
         },
         {
           "type": "macro",
+          "named": true
+        },
+        {
+          "type": "markup",
           "named": true
         },
         {
@@ -13631,9 +15301,8 @@
     "fields": {}
   },
   {
-    "type": "wildcard_pattern",
-    "named": true,
-    "fields": {}
+    "type": "",
+    "named": false
   },
   {
     "type": "!",
@@ -13844,10 +15513,6 @@
     "named": false
   },
   {
-    "type": "InlineXml",
-    "named": true
-  },
-  {
     "type": "[",
     "named": false
   },
@@ -13861,10 +15526,6 @@
   },
   {
     "type": "^=",
-    "named": false
-  },
-  {
-    "type": "_",
     "named": false
   },
   {
@@ -14021,6 +15682,10 @@
     "named": false
   },
   {
+    "type": "markup",
+    "named": true
+  },
+  {
     "type": "never",
     "named": true
   },
@@ -14119,6 +15784,10 @@
   {
     "type": "while",
     "named": false
+  },
+  {
+    "type": "wildcard_pattern",
+    "named": true
   },
   {
     "type": "{",

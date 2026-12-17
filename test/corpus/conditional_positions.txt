@@ -107,7 +107,7 @@ class C {
     (ClassVar
       (identifier)
       (ComplexType
-        (TConditional
+        (conditional
           (compile_condition
             (identifier))
           (ComplexType
@@ -115,9 +115,10 @@ class C {
               (package_name)
               (package_name)
               (type_name)))
-          (ComplexType
-            (TypePath
-              (type_name)))
+          (conditional_else
+            (ComplexType
+              (TypePath
+                (type_name))))
           (conditional_end))))))
 
 ==========================================
@@ -136,16 +137,17 @@ typedef T = { tile : #if macro Bool #else h2d.Tile #end }
         (Field
           (identifier)
           (ComplexType
-            (TConditional
+            (conditional
               (compile_condition
                 (identifier))
               (ComplexType
                 (TypePath
                   (type_name)))
-              (ComplexType
-                (TypePath
-                  (package_name)
-                  (type_name)))
+              (conditional_else
+                (ComplexType
+                  (TypePath
+                    (package_name)
+                    (type_name))))
               (conditional_end))))))))
 
 ==========================================
@@ -160,21 +162,23 @@ typedef F = #if hl hl.F32 #elseif js Float32 #else Float #end;
   (DefType
     (type_name)
     (ComplexType
-      (TConditional
+      (conditional
         (compile_condition
           (identifier))
         (ComplexType
           (TypePath
             (package_name)
             (type_name)))
-        (compile_condition
-          (identifier))
-        (ComplexType
-          (TypePath
-            (type_name)))
-        (ComplexType
-          (TypePath
-            (type_name)))
+        (conditional_elseif
+          (compile_condition
+            (identifier))
+          (ComplexType
+            (TypePath
+              (type_name))))
+        (conditional_else
+          (ComplexType
+            (TypePath
+              (type_name))))
         (conditional_end)))))
 
 ==========================================
@@ -275,7 +279,6 @@ conditional before declaration modifiers
   (conditional
     (compile_condition
       (identifier))
-    (modifier)
     (conditional_else
       (MetaDataEntry
         (identifier)))
@@ -313,8 +316,7 @@ typedef S = {
               (compile_condition
                 (identifier))
               (compile_condition
-                (compile_condition
-                  (identifier))
+                (identifier)
                 (compile_condition
                   (String
                     (fragment))))))
@@ -805,9 +807,9 @@ brackets in inline markup do not cut a construct
   (conditional
     (compile_condition
       (identifier))
-    (EVars
+    (ClassVar
       (identifier)
-      (InlineXml))
+      (markup))
     (conditional_else
       (ClassVar
         (identifier)
@@ -821,7 +823,7 @@ brackets in inline markup do not cut a construct
     (EReturn
       (comment
         (block_comment))
-      (InlineXml))
+      (markup))
     (conditional_else
       (EReturn
         (EBinop
@@ -1114,5 +1116,5 @@ if (p) q(); #if a else return <b>{</b>; #end
     (compile_condition
       (identifier))
     (EReturn
-      (InlineXml))
+      (markup))
     (conditional_end)))

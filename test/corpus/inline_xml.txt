@@ -12,16 +12,16 @@ consume(<node />, after);
 (module
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (ECall
     (identifier)
-    (InlineXml)
+    (markup)
     (identifier)))
 
 ====================
@@ -39,19 +39,19 @@ var underscore = <_priv />;
 (module
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
-    (InlineXml)))
+    (markup)))
 
 ====================
 inline XML root-tag depth and no string balancing
@@ -69,19 +69,19 @@ var after = ok;
 (module
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
     (identifier)))
@@ -98,7 +98,7 @@ var after = ok;
 (module
   (ECall
     (identifier)
-    (InlineXml))
+    (markup))
   (EVars
     (identifier)
     (identifier)))

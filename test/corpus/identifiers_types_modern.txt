@@ -14,31 +14,28 @@ class $Generated<$T> {
 
 (module
   (ClassType
-    (type_name)
+    (reification)
     (TypeParameter
-      (type_name))
+      (reification))
     (ClassVar
-      (identifier)
+      (reification)
       (ComplexType
-        (TypePath
-          (type_name))))
+        (reification)))
     (ClassMethod
-      (identifier)
+      (reification)
       (FunctionArg
-        (identifier)
+        (reification)
         (ComplexType
-          (TypePath
-            (type_name))))
+          (reification)))
       (ComplexType
-        (TypePath
-          (type_name)))
+        (reification))
       (EBlock
         (EVars
-          (identifier)
-          (identifier))
+          (reification)
+          (reification))
         (EReturn
           (EField
-            (identifier)
+            (reification)
             (identifier)))))))
 
 ====================

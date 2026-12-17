@@ -10,17 +10,14 @@ dotted metadata names
 
 (module
   (MetaDataEntry
-    (identifier)
     (identifier))
   (ClassType
     (type_name))
   (MetaDataEntry
-    (identifier)
     (identifier))
   (ClassType
     (type_name))
   (MetaDataEntry
-    (identifier)
     (identifier))
   (ClassType
     (type_name)))
@@ -306,7 +303,7 @@ try {} catch ($i:Int) {}
         (default))))
   (ETry
     (EBlock)
-    (identifier)
+    (reification)
     (ComplexType
       (TypePath
         (type_name)))

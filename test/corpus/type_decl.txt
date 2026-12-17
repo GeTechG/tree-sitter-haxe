@@ -508,7 +508,7 @@ class B<@:generic T> {}
     (TypeParameter
       name: (type_name))
     (TypeParameter
-      meta: (MetaDataEntry
+      (MetaDataEntry
         name: (identifier))
       name: (type_name)
       constraint: (ComplexType
@@ -520,6 +520,324 @@ class B<@:generic T> {}
   (ClassType
     name: (type_name)
     (TypeParameter
-      meta: (MetaDataEntry
+      (MetaDataEntry
         name: (identifier))
       name: (type_name))))
+
+=================
+overload modifier
+=================
+
+extern class A { overload function f():Void; overload static function g(a:Int):Void; }
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))
+    (ClassMethod
+      name: (identifier)
+      args: (FunctionArg
+        name: (identifier)
+        type: (ComplexType
+          (TypePath
+            name: (type_name))))
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))))
+
+===========================
+metadata on type parameters
+===========================
+
+class A<@:const T, @:followWithAbstracts U:Foo> {}
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (TypeParameter
+      (MetaDataEntry
+        name: (identifier))
+      name: (type_name))
+    (TypeParameter
+      (MetaDataEntry
+        name: (identifier))
+      name: (type_name)
+      constraint: (ComplexType
+        (TypePath
+          name: (type_name))))))
+
+=================================
+typedef optional structure fields
+=================================
+
+typedef Options = {
+  var ?port:Int;
+  final ?host:String;
+}
+
+---
+
+(module
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TAnonymous
+        (ClassVar
+          (optional)
+          name: (identifier)
+          type: (ComplexType
+            (TypePath
+              name: (type_name))))
+        (ClassVar
+          (optional)
+          name: (identifier)
+          type: (ComplexType
+            (TypePath
+              name: (type_name))))))))
+
+===========================
+extern abstract declaration
+===========================
+
+extern enum abstract E(Int) {}
+extern abstract A(Int) {}
+
+---
+
+(module
+  (AbstractType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        name: (type_name))))
+  (AbstractType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        name: (type_name)))))
+
+===================================
+abstract without underlying type
+===================================
+
+@:coreType abstract Int64 {}
+
+---
+
+(module
+  meta: (MetaDataEntry
+    name: (identifier))
+  (AbstractType
+    name: (type_name)))
+
+===================================
+abstract from and to clauses
+===================================
+
+abstract P(Int) to(RawPointer<Char>) from Int to Int {}
+
+---
+
+(module
+  (AbstractType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        name: (type_name)))
+    to: (ComplexType
+      (ComplexType
+        (TypePath
+          name: (type_name)
+          params: (ComplexType
+            (TypePath
+              name: (type_name))))))
+    from: (ComplexType
+      (TypePath
+        name: (type_name)))
+    to: (ComplexType
+      (TypePath
+        name: (type_name)))))
+
+=============================
+constant type parameters
+=============================
+
+typedef M = hl.Abstract<"hl_mutex">;
+typedef V = Vector<3>;
+
+---
+
+(module
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        pack: (package_name)
+        name: (type_name)
+        params: (String
+          (fragment)))))
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        name: (type_name)
+        params: (Int)))))
+
+==================================
+type name with leading underscores
+==================================
+
+private typedef __Int64 = cpp.Int64;
+var x:__Int64 = _impl.f();
+
+---
+
+(module
+  (DefType
+    name: (type_name)
+    type: (ComplexType
+      (TypePath
+        pack: (package_name)
+        name: (type_name))))
+  (EVars
+    name: (identifier)
+    type: (ComplexType
+      (TypePath
+        name: (type_name)))
+    value: (ECall
+      callee: (EField
+        object: (identifier)
+        name: (identifier)))))
+
+===============================
+anonymous type before semicolon
+===============================
+
+class C {
+	var h:{};
+	function f():{a:Int};
+	function g():Void;
+}
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (ClassVar
+      name: (identifier)
+      type: (ComplexType
+        (TAnonymous)))
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TAnonymous
+          (Field
+            name: (identifier)
+            type: (ComplexType
+              (TypePath
+                name: (type_name)))))))
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))))
+
+====================================
+class var function without semicolon
+====================================
+
+class C {
+	static final noop = function() {}
+	var f = function() {};
+}
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (ClassVar
+      name: (identifier)
+      (EFunction
+        body: (EBlock)))
+    (ClassVar
+      name: (identifier)
+      (EFunction
+        body: (EBlock)))))
+
+=================================
+class var block without semicolon
+=================================
+
+class C {
+	static var SRC = {
+		@param var color:Vec4;
+		function fragment() {}
+	}
+	static var o = {a: 1}
+}
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (ClassVar
+      name: (identifier)
+      (EBlock
+        (EMeta
+          (MetaDataEntry
+            name: (identifier))
+          expr: (EVars
+            name: (identifier)
+            type: (ComplexType
+              (TypePath
+                name: (type_name)))))
+        (EFunction
+          name: (identifier)
+          body: (EBlock))))
+    (ClassVar
+      name: (identifier)
+      (EObjectDecl
+        name: (identifier)
+        value: (Int)))))
+
+================
+abstract methods
+================
+
+abstract class Shape {
+	abstract function area():Float;
+	public abstract function name():String;
+	abstract public function draw():Void;
+}
+
+---
+
+(module
+  (ClassType
+    name: (type_name)
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))
+    (ClassMethod
+      name: (identifier)
+      type: (ComplexType
+        (TypePath
+          name: (type_name))))))

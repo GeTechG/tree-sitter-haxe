@@ -356,3 +356,108 @@ class C { var a = 1e5; var b = 1E5; }
     (ClassVar
       name: (identifier)
       (Float))))
+
+=================
+int type suffixes
+=================
+
+3i64; 0xFFu32; 7i32;
+
+---
+
+(module
+  (Int)
+  (Int)
+  (Int))
+
+=================
+float type suffix
+=================
+
+1.5f64; 2f64;
+
+---
+
+(module
+  (Float)
+  (Float))
+
+====================
+string dollar escape
+====================
+
+'cost $$5 and $x';
+
+---
+
+(module
+  (String
+    (fragment)
+    (escape_sequence)
+    (fragment)
+    (interpolation
+      (identifier))))
+
+=======================
+float with trailing dot
+=======================
+
+var a = 1000. * x;
+var b = 0./*NaN*/;
+var c = [1., 2.];
+for (i in 0...n) {}
+
+---
+
+(module
+  (EVars
+    name: (identifier)
+    value: (EBinop
+      left: (Float)
+      right: (identifier)))
+  (EVars
+    name: (identifier)
+    value: (Float))
+  (comment
+    (block_comment))
+  (EVars
+    name: (identifier)
+    value: (EArrayDecl
+      (Float)
+      (Float)))
+  (EFor
+    var: (identifier)
+    iterable: (EBinop
+      left: (Int)
+      right: (identifier))
+    body: (EBlock)))
+
+=====================
+lone dollar in string
+=====================
+
+var a = '$'.code;
+var b = 'bsd$';
+var c = '$ 3 and $x';
+
+---
+
+(module
+  (EVars
+    name: (identifier)
+    value: (EField
+      object: (String
+        (fragment))
+      name: (identifier)))
+  (EVars
+    name: (identifier)
+    value: (String
+      (fragment)
+      (fragment)))
+  (EVars
+    name: (identifier)
+    value: (String
+      (fragment)
+      (fragment)
+      (interpolation
+        (identifier)))))
