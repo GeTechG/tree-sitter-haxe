@@ -1814,7 +1814,23 @@ export default grammar({
       ),
     conditional_binop: ($) =>
       seq(
-        field("op", choice("||", "&&", "|", "^", "&")),
+        field(
+          "op",
+          choice(
+            "??",
+            "||",
+            "&&",
+            "|",
+            "^",
+            "&",
+            "<<",
+            ">>",
+            ">>>",
+            "*",
+            "/",
+            "%",
+          ),
+        ),
         field("right", $._Expr),
       ),
     // `#if` used as a type, `var b:#if js A #else B #end;`.

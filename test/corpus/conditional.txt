@@ -1176,3 +1176,102 @@ if (a != null #if (x) && (b == null) #end) {}
     (ECall
       callee: (identifier))
     (conditional_end)))
+
+========================================
+conditional binary op tail operators
+========================================
+
+var a = notches #if js * 120 #end;
+var b = a #if js / 2 #end;
+var c = a #if js % 4 #end;
+var d = a #if js << 1 #end;
+var e = a #if js >> 1 #end;
+var f = a #if js >>> 1 #end;
+var g = text #if hl ?? host #end;
+voice.gain = voice.fading?outgoing #if !js * voice.fadeStartGain #end:incoming;
+
+---
+
+(module
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (Int))
+    (conditional_end))
+  (EVars
+    name: (identifier)
+    value: (identifier))
+  (conditional
+    (compile_condition
+      (identifier))
+    (conditional_binop
+      right: (identifier))
+    (conditional_end))
+  (EBinop
+    left: (EField
+      object: (identifier)
+      name: (identifier))
+    right: (ETernary
+      cond: (EField
+        object: (identifier)
+        name: (identifier))
+      if: (identifier)
+      (conditional
+        (compile_condition
+          (compile_condition
+            (identifier)))
+        (conditional_binop
+          right: (EField
+            object: (identifier)
+            name: (identifier)))
+        (conditional_end))
+      else: (identifier))))
