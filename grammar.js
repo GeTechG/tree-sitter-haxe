@@ -1655,7 +1655,8 @@ export default grammar({
           ),
           $.identifier,
         ),
-        alias(choice("true", "false", "null"), $.identifier),
+        // Below the expression reading: `if (a != null #if (x) && (b == null) #end)`.
+        prec.dynamic(-1, alias(choice("true", "false", "null"), $.identifier)),
         $.Int,
         $.Float,
         $.String,
